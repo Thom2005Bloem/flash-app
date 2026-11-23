@@ -84,7 +84,7 @@ def pagina(bestand, taal, titel, inhoud, beschrijving):
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="wrap kop"><a class="merk" href="{naam("index.html", taal)}"><i></i>Flash</a><nav aria-label="{ui["menu"]}">{links}</nav><details class="taal"><summary aria-label="{ui["taal"]}: {TAALNAAM[taal]}">{GLOBE}<span>{KORT[taal]}</span></summary><div class="taal-menu">{keuzes}</div></details></div></header>
+<header><div class="wrap kop"><a class="merk" href="{naam("index.html", taal)}"><i></i>Snapsule</a><nav aria-label="{ui["menu"]}">{links}</nav><details class="taal"><summary aria-label="{ui["taal"]}: {TAALNAAM[taal]}">{GLOBE}<span>{KORT[taal]}</span></summary><div class="taal-menu">{keuzes}</div></details></div></header>
 <main>
 {inhoud}
 </main>
@@ -110,13 +110,13 @@ P = {t: {} for t in TALEN}  # P[taal][bestand] = (titel, beschrijving, inhoud)
 
 # ───────────────────────────── Zo werkt het (index) ─────────────────────────────
 
-P["nl"]["index.html"] = ("Flash app – de gedeelde wegwerpcamera voor je evenementen",
-"Flash is een iPhone-app: een gedeelde wegwerpcamera voor je verjaardag, reis of feest. Iedereen voegt foto's, quotes en berichten toe en alles blijft verzegeld tot de openingsdag.", f'''
+P["nl"]["index.html"] = ("Snapsule app – de gedeelde wegwerpcamera voor je evenementen",
+"Snapsule is een iPhone-app: een gedeelde wegwerpcamera voor je verjaardag, reis of feest. Iedereen voegt foto's, quotes en berichten toe en alles blijft verzegeld tot de openingsdag.", f'''
 <div class="wrap held">
   <div>
     <span class="status">Nu in testfase met vrienden en familie</span>
     <h1>Iedereen fotografeert. Pas later zie je alles.</h1>
-    <p class="inleiding">Flash is een gedeelde wegwerpcamera voor je verjaardag, reis of feest. Iedereen voegt foto's, quotes en berichten toe, en alles blijft verzegeld tot de dag dat het evenement opengaat.</p>
+    <p class="inleiding">Snapsule is een gedeelde wegwerpcamera voor je verjaardag, reis of feest. Iedereen voegt foto's, quotes en berichten toe, en alles blijft verzegeld tot de dag dat het evenement opengaat.</p>
     <div class="knoppen"><a class="knop vol" href="voorbeeld.html">Bekijk een voorbeeld</a><a class="knop rand" href="#zo-werkt-het">Zo werkt het</a></div>
   </div>
   <div class="stapel" aria-hidden="true">
@@ -136,23 +136,23 @@ P["nl"]["index.html"] = ("Flash app – de gedeelde wegwerpcamera voor je evenem
 </div></section>
 
 <section><div class="wrap">
-  <h2>Waarom Flash anders is</h2>
+  <h2>Waarom Snapsule anders is</h2>
   <div class="kenmerken">
     <div><h3>Verzegeld tot de openingsdag</h3><p>Je ziet alleen wat je zelf toevoegt. De rest blijft een verrassing, net als bij een rolletje dat nog ontwikkeld moet worden.</p></div>
-    <div><h3>Alleen jouw groep</h3><p>Een evenement heeft maximaal 15 personen. Niemand anders kan het vinden of bekijken.</p></div>
+    <div><h3>Alleen jouw groep</h3><p>Een evenement heeft maximaal 20 personen (groot: 50). Niemand anders kan het vinden of bekijken.</p></div>
     <div><h3>Meer dan foto's</h3><p>Leg ook vast wat er gezegd werd, of schrijf een bericht aan jullie toekomstige zelf.</p></div>
-    <div><h3>Meteen in je galerij</h3><p>Als het evenement opengaat, zet Flash alle foto's in een album op je telefoon.</p></div>
+    <div><h3>Meteen in je galerij</h3><p>Als het evenement opengaat, zet Snapsule alle foto's in een album op je telefoon.</p></div>
   </div>
 </div></section>
 ''')
 
-P["en"]["index.html"] = ("Flash app – the shared disposable camera for your events",
-"Flash is an iPhone app: a shared disposable camera for your birthday, trip or party. Everyone adds photos, quotes and messages, and everything stays sealed until the opening day.", f'''
+P["en"]["index.html"] = ("Snapsule app – the shared disposable camera for your events",
+"Snapsule is an iPhone app: a shared disposable camera for your birthday, trip or party. Everyone adds photos, quotes and messages, and everything stays sealed until the opening day.", f'''
 <div class="wrap held">
   <div>
     <span class="status">Now in testing with friends and family</span>
     <h1>Everyone takes photos. You see them all later.</h1>
-    <p class="inleiding">Flash is a shared disposable camera for your birthday, trip or party. Everyone adds photos, quotes and messages, and everything stays sealed until the day the event opens.</p>
+    <p class="inleiding">Snapsule is a shared disposable camera for your birthday, trip or party. Everyone adds photos, quotes and messages, and everything stays sealed until the day the event opens.</p>
     <div class="knoppen"><a class="knop vol" href="voorbeeld-en.html">See an example</a><a class="knop rand" href="#zo-werkt-het">How it works</a></div>
   </div>
   <div class="stapel" aria-hidden="true">
@@ -172,23 +172,23 @@ P["en"]["index.html"] = ("Flash app – the shared disposable camera for your ev
 </div></section>
 
 <section><div class="wrap">
-  <h2>Why Flash is different</h2>
+  <h2>Why Snapsule is different</h2>
   <div class="kenmerken">
     <div><h3>Sealed until the opening day</h3><p>You only see what you add yourself. The rest stays a surprise, just like a roll of film that still has to be developed.</p></div>
-    <div><h3>Only your group</h3><p>An event has at most 15 people. Nobody else can find or view it.</p></div>
+    <div><h3>Only your group</h3><p>An event has at most 20 people (large: 50). Nobody else can find or view it.</p></div>
     <div><h3>More than photos</h3><p>Also capture what was said, or write a message to your future selves.</p></div>
-    <div><h3>Straight to your photo library</h3><p>When the event opens, Flash puts all the photos in an album on your phone.</p></div>
+    <div><h3>Straight to your photo library</h3><p>When the event opens, Snapsule puts all the photos in an album on your phone.</p></div>
   </div>
 </div></section>
 ''')
 
-P["zh"]["index.html"] = ("Flash 应用 – 为你的活动准备的共享一次性相机",
-"Flash 是一款 iPhone 应用：为生日、旅行或派对准备的共享一次性相机。每个人都可以添加照片、语录和留言，所有内容都会封存到开启日。", f'''
+P["zh"]["index.html"] = ("Snapsule 应用 – 为你的活动准备的共享一次性相机",
+"Snapsule 是一款 iPhone 应用：为生日、旅行或派对准备的共享一次性相机。每个人都可以添加照片、语录和留言，所有内容都会封存到开启日。", f'''
 <div class="wrap held">
   <div>
     <span class="status">目前正在与亲友一起测试</span>
     <h1>大家一起拍，之后才看到全部。</h1>
-    <p class="inleiding">Flash 是一台共享的一次性相机，适合生日、旅行或派对。每个人都可以添加照片、语录和留言，所有内容都会被封存，直到活动开启的那一天。</p>
+    <p class="inleiding">Snapsule 是一台共享的一次性相机，适合生日、旅行或派对。每个人都可以添加照片、语录和留言，所有内容都会被封存，直到活动开启的那一天。</p>
     <div class="knoppen"><a class="knop vol" href="voorbeeld-zh.html">查看示例</a><a class="knop rand" href="#zo-werkt-het">使用方法</a></div>
   </div>
   <div class="stapel" aria-hidden="true">
@@ -208,19 +208,19 @@ P["zh"]["index.html"] = ("Flash 应用 – 为你的活动准备的共享一次�
 </div></section>
 
 <section><div class="wrap">
-  <h2>Flash 有什么不同</h2>
+  <h2>Snapsule 有什么不同</h2>
   <div class="kenmerken">
     <div><h3>封存到开启日</h3><p>你只能看到自己添加的内容。其余的都是惊喜，就像一卷还没冲洗的胶卷。</p></div>
-    <div><h3>只属于你们</h3><p>每个活动最多 15 人。其他人无法找到或查看。</p></div>
+    <div><h3>只属于你们</h3><p>每个活动最多 20 人（大型活动：50 人）。其他人无法找到或查看。</p></div>
     <div><h3>不只是照片</h3><p>还可以记下大家说过的话，或者给未来的你们写一段留言。</p></div>
-    <div><h3>自动存入相册</h3><p>活动开启后，Flash 会把所有照片放进你手机里的一个相册。</p></div>
+    <div><h3>自动存入相册</h3><p>活动开启后，Snapsule 会把所有照片放进你手机里的一个相册。</p></div>
   </div>
 </div></section>
 ''')
 
 # ───────────────────────────── Voorbeeld ─────────────────────────────
 
-P["nl"]["voorbeeld.html"] = ("Voorbeeld – Flash", "Zo ziet een geopend evenement in Flash eruit.", f'''
+P["nl"]["voorbeeld.html"] = ("Voorbeeld – Snapsule", "Zo ziet een geopend evenement in Snapsule eruit.", f'''
 <section><div class="wrap">
   <h1>Zo ziet een geopend evenement eruit</h1>
   <p class="inleiding">Dit is een voorbeeld met verzonnen namen. Zo ziet een weekend met vrienden eruit, op de dag dat het opengaat.</p>
@@ -277,7 +277,7 @@ P["nl"]["voorbeeld.html"] = ("Voorbeeld – Flash", "Zo ziet een geopend eveneme
 </div></section>
 ''')
 
-P["en"]["voorbeeld.html"] = ("Example – Flash", "This is what an opened event in Flash looks like.", f'''
+P["en"]["voorbeeld.html"] = ("Example – Snapsule", "This is what an opened event in Snapsule looks like.", f'''
 <section><div class="wrap">
   <h1>This is what an opened event looks like</h1>
   <p class="inleiding">This is an example with made-up names: a weekend with friends, on the day it opens.</p>
@@ -334,7 +334,7 @@ P["en"]["voorbeeld.html"] = ("Example – Flash", "This is what an opened event 
 </div></section>
 ''')
 
-P["zh"]["voorbeeld.html"] = ("示例 – Flash", "在 Flash 中，一个已开启的活动是这样的。", f'''
+P["zh"]["voorbeeld.html"] = ("示例 – Snapsule", "在 Snapsule 中，一个已开启的活动是这样的。", f'''
 <section><div class="wrap">
   <h1>已开启的活动是这样的</h1>
   <p class="inleiding">这是一个使用虚构名字的示例：朋友们的一个周末，在开启当天的样子。</p>
@@ -393,154 +393,154 @@ P["zh"]["voorbeeld.html"] = ("示例 – Flash", "在 Flash 中，一个已开�
 
 # ───────────────────────────── Visie ─────────────────────────────
 
-P["nl"]["visie.html"] = ("Visie – Flash", "Waarom Flash bestaat en waar het naartoe gaat.", '''
+P["nl"]["visie.html"] = ("Visie – Snapsule", "Waarom Snapsule bestaat en waar het naartoe gaat.", '''
 <section><div class="wrap">
   <h1>Visie</h1>
-  <p class="inleiding">Waarom Flash bestaat en waar het naartoe gaat.</p>
+  <p class="inleiding">Waarom Snapsule bestaat en waar het naartoe gaat.</p>
 </div></section>
 
 <section><div class="wrap">
-  <p class="uitspraak">De mooiste momenten beleef je samen. Flash zorgt dat je ze ook samen terugziet.</p>
+  <p class="uitspraak">De mooiste momenten beleef je samen. Snapsule zorgt dat je ze ook samen terugziet.</p>
 </div></section>
 
 <section><div class="wrap">
-  <h2>Waar Flash voor staat</h2>
+  <h2>Waar Snapsule voor staat</h2>
   <div class="principes">
     <div><h3>Eerst beleven</h3><p>Omdat je de foto's pas later ziet, hoef je niet de hele avond op je telefoon te kijken wat anderen posten. Je maakt het moment mee en kijkt later terug.</p></div>
-    <div><h3>Samen herinneren</h3><p>Na een weekend staan de foto's verspreid over tien telefoons. Flash brengt ze bij elkaar, samen met wat er gezegd werd.</p></div>
-    <div><h3>De verrassing terug</h3><p>Vroeger wachtte je dagen op je ontwikkelde rolletje. Flash brengt dat gevoel terug: de openingsdag is een klein feest op zich.</p></div>
+    <div><h3>Samen herinneren</h3><p>Na een weekend staan de foto's verspreid over tien telefoons. Snapsule brengt ze bij elkaar, samen met wat er gezegd werd.</p></div>
+    <div><h3>De verrassing terug</h3><p>Vroeger wachtte je dagen op je ontwikkelde rolletje. Snapsule brengt dat gevoel terug: de openingsdag is een klein feest op zich.</p></div>
     <div><h3>Privé en eerlijk</h3><p>Geen advertenties, geen volgers, geen openbare profielen. Je herinneringen zijn alleen voor de mensen die erbij waren. Gasten doen altijd gratis mee.</p></div>
   </div>
 </div></section>
 
 <section><div class="wrap">
-  <h2>Waar Flash nu staat</h2>
+  <h2>Waar Snapsule nu staat</h2>
   <ol class="tijdlijn">
     <li><strong>De app is gebouwd</strong><p>Evenementen, uitnodigingscodes, foto's, quotes, berichten en de openingsdag werken.</p></li>
-    <li class="nu"><strong>Nu: testen met vrienden en familie</strong><p>Een kleine groep gebruikt Flash bij echte evenementen en geeft feedback.</p></li>
+    <li class="nu"><strong>Nu: testen met vrienden en familie</strong><p>Een kleine groep gebruikt Snapsule bij echte evenementen en geeft feedback.</p></li>
     <li><strong>Verbeteren op basis van feedback</strong><p>Wat testers missen of lastig vinden, wordt eerst opgelost.</p></li>
-    <li><strong>Lancering in de App Store</strong><p>Daarna kan iedereen met een iPhone Flash downloaden.</p></li>
+    <li><strong>Lancering in de App Store</strong><p>Daarna kan iedereen met een iPhone Snapsule downloaden.</p></li>
   </ol>
 </div></section>
 ''')
 
-P["en"]["visie.html"] = ("Vision – Flash", "Why Flash exists and where it is heading.", '''
+P["en"]["visie.html"] = ("Vision – Snapsule", "Why Snapsule exists and where it is heading.", '''
 <section><div class="wrap">
   <h1>Vision</h1>
-  <p class="inleiding">Why Flash exists and where it is heading.</p>
+  <p class="inleiding">Why Snapsule exists and where it is heading.</p>
 </div></section>
 
 <section><div class="wrap">
-  <p class="uitspraak">The best moments are the ones you share. Flash makes sure you look back on them together too.</p>
+  <p class="uitspraak">The best moments are the ones you share. Snapsule makes sure you look back on them together too.</p>
 </div></section>
 
 <section><div class="wrap">
-  <h2>What Flash stands for</h2>
+  <h2>What Snapsule stands for</h2>
   <div class="principes">
     <div><h3>Live it first</h3><p>Because you only see the photos later, you don't spend the whole evening on your phone checking what others are posting. You enjoy the moment and look back later.</p></div>
-    <div><h3>Remember together</h3><p>After a weekend away, the photos are scattered across ten phones. Flash brings them together, along with what was said.</p></div>
-    <div><h3>The surprise is back</h3><p>You used to wait days for your film to be developed. Flash brings that feeling back: the opening day is a small celebration in itself.</p></div>
+    <div><h3>Remember together</h3><p>After a weekend away, the photos are scattered across ten phones. Snapsule brings them together, along with what was said.</p></div>
+    <div><h3>The surprise is back</h3><p>You used to wait days for your film to be developed. Snapsule brings that feeling back: the opening day is a small celebration in itself.</p></div>
     <div><h3>Private and fair</h3><p>No ads, no followers, no public profiles. Your memories are only for the people who were there. Guests always join for free.</p></div>
   </div>
 </div></section>
 
 <section><div class="wrap">
-  <h2>Where Flash is now</h2>
+  <h2>Where Snapsule is now</h2>
   <ol class="tijdlijn">
     <li><strong>The app is built</strong><p>Events, invite codes, photos, quotes, messages and the opening day all work.</p></li>
-    <li class="nu"><strong>Now: testing with friends and family</strong><p>A small group uses Flash at real events and gives feedback.</p></li>
+    <li class="nu"><strong>Now: testing with friends and family</strong><p>A small group uses Snapsule at real events and gives feedback.</p></li>
     <li><strong>Improving based on feedback</strong><p>Whatever testers miss or find difficult gets fixed first.</p></li>
-    <li><strong>Launch in the App Store</strong><p>After that, anyone with an iPhone can download Flash.</p></li>
+    <li><strong>Launch in the App Store</strong><p>After that, anyone with an iPhone can download Snapsule.</p></li>
   </ol>
 </div></section>
 ''')
 
-P["zh"]["visie.html"] = ("愿景 – Flash", "Flash 为什么存在，以及它将走向何方。", '''
+P["zh"]["visie.html"] = ("愿景 – Snapsule", "Snapsule 为什么存在，以及它将走向何方。", '''
 <section><div class="wrap">
   <h1>愿景</h1>
-  <p class="inleiding">Flash 为什么存在，以及它将走向何方。</p>
+  <p class="inleiding">Snapsule 为什么存在，以及它将走向何方。</p>
 </div></section>
 
 <section><div class="wrap">
-  <p class="uitspraak">最美好的时刻是一起度过的。Flash 让你们也能一起回味。</p>
+  <p class="uitspraak">最美好的时刻是一起度过的。Snapsule 让你们也能一起回味。</p>
 </div></section>
 
 <section><div class="wrap">
-  <h2>Flash 的理念</h2>
+  <h2>Snapsule 的理念</h2>
   <div class="principes">
     <div><h3>先去经历</h3><p>因为照片要过后才能看到，你不必整晚盯着手机看别人发了什么。先享受当下，之后再回顾。</p></div>
-    <div><h3>一起回忆</h3><p>一个周末过后，照片散落在十部手机里。Flash 把它们和大家说过的话汇集在一起。</p></div>
-    <div><h3>找回惊喜</h3><p>以前要等好几天才能拿到冲洗好的胶卷。Flash 把这种感觉带了回来：开启日本身就是一个小小的庆祝。</p></div>
+    <div><h3>一起回忆</h3><p>一个周末过后，照片散落在十部手机里。Snapsule 把它们和大家说过的话汇集在一起。</p></div>
+    <div><h3>找回惊喜</h3><p>以前要等好几天才能拿到冲洗好的胶卷。Snapsule 把这种感觉带了回来：开启日本身就是一个小小的庆祝。</p></div>
     <div><h3>私密而公平</h3><p>没有广告，没有粉丝，没有公开主页。你的回忆只属于在场的人。受邀者始终免费参与。</p></div>
   </div>
 </div></section>
 
 <section><div class="wrap">
-  <h2>Flash 目前的进展</h2>
+  <h2>Snapsule 目前的进展</h2>
   <ol class="tijdlijn">
     <li><strong>应用已经完成</strong><p>活动、邀请码、照片、语录、留言和开启日都已可以使用。</p></li>
-    <li class="nu"><strong>现在：与亲友一起测试</strong><p>一小群人在真实活动中使用 Flash 并提供反馈。</p></li>
+    <li class="nu"><strong>现在：与亲友一起测试</strong><p>一小群人在真实活动中使用 Snapsule 并提供反馈。</p></li>
     <li><strong>根据反馈改进</strong><p>测试者觉得缺少或难用的地方会优先解决。</p></li>
-    <li><strong>在 App Store 上线</strong><p>之后，任何拥有 iPhone 的人都可以下载 Flash。</p></li>
+    <li><strong>在 App Store 上线</strong><p>之后，任何拥有 iPhone 的人都可以下载 Snapsule。</p></li>
   </ol>
 </div></section>
 ''')
 
 # ───────────────────────────── Over mij ─────────────────────────────
 
-P["nl"]["over.html"] = ("Over mij – Flash", "Wie Flash maakt en hoe het begon.", f'''
+P["nl"]["over.html"] = ("Over mij – Snapsule", "Wie Snapsule maakt en hoe het begon.", f'''
 <section><div class="wrap over">
-  <figure class="polaroid portret"><img src="images/thom.jpg" alt="Thom, de maker van Flash"><figcaption>Thom<span>maker</span></figcaption></figure>
+  <figure class="polaroid portret"><img src="images/thom.jpg" alt="Thom, de maker van Snapsule"><figcaption>Thom<span>maker</span></figcaption></figure>
   <div>
     <h1>Hoi, ik ben Thom</h1>
-    <p class="inleiding">Ik ben student Bouwkunde en Flash is mijn eigen project, naast mijn studie.</p>
-    <h2 style="margin-top:40px">Hoe Flash begon</h2>
+    <p class="inleiding">Ik ben student Bouwkunde en Snapsule is mijn eigen project, naast mijn studie.</p>
+    <h2 style="margin-top:40px">Hoe Snapsule begon</h2>
     <p>Na elke verjaardag, vakantie of feest hetzelfde verhaal: iedereen heeft foto's, maar ze komen nooit bij elkaar. Ze blijven verspreid over telefoons en groepsapps, en na een week kijkt niemand er meer naar.</p>
-    <p>Ik wilde zelf een app bouwen en koos het idee dat mij het leukst leek: een gedeelde herinneringencapsule. Samen vullen, pas later openen. Daaruit is Flash ontstaan.</p>
+    <p>Ik wilde zelf een app bouwen en koos het idee dat mij het leukst leek: een gedeelde herinneringencapsule. Samen vullen, pas later openen. Daaruit is Snapsule ontstaan.</p>
     <h2 style="margin-top:40px">Wat ik van je wil horen</h2>
-    <p>Flash wordt nu getest door vrienden en familie. Werkt iets niet, mis je iets of heb je een idee? Mail me op <a href="mailto:{EMAIL}">{EMAIL}</a>. Elke tip helpt om Flash beter te maken.</p>
+    <p>Snapsule wordt nu getest door vrienden en familie. Werkt iets niet, mis je iets of heb je een idee? Mail me op <a href="mailto:{EMAIL}">{EMAIL}</a>. Elke tip helpt om Snapsule beter te maken.</p>
   </div>
 </div></section>
 ''')
 
-P["en"]["over.html"] = ("About me – Flash", "Who makes Flash and how it started.", f'''
+P["en"]["over.html"] = ("About me – Snapsule", "Who makes Snapsule and how it started.", f'''
 <section><div class="wrap over">
-  <figure class="polaroid portret"><img src="images/thom.jpg" alt="Thom, the maker of Flash"><figcaption>Thom<span>maker</span></figcaption></figure>
+  <figure class="polaroid portret"><img src="images/thom.jpg" alt="Thom, the maker of Snapsule"><figcaption>Thom<span>maker</span></figcaption></figure>
   <div>
     <h1>Hi, I'm Thom</h1>
-    <p class="inleiding">I study Building Engineering, and Flash is my own project alongside my studies.</p>
-    <h2 style="margin-top:40px">How Flash started</h2>
+    <p class="inleiding">I study Building Engineering, and Snapsule is my own project alongside my studies.</p>
+    <h2 style="margin-top:40px">How Snapsule started</h2>
     <p>After every birthday, holiday or party it's the same story: everyone has photos, but they never end up in one place. They stay scattered across phones and group chats, and after a week nobody looks at them anymore.</p>
-    <p>I wanted to build an app myself and chose the idea I liked most: a shared memory capsule. Fill it together, open it later. That's how Flash was born.</p>
+    <p>I wanted to build an app myself and chose the idea I liked most: a shared memory capsule. Fill it together, open it later. That's how Snapsule was born.</p>
     <h2 style="margin-top:40px">What I'd love to hear from you</h2>
-    <p>Flash is currently being tested by friends and family. Something not working, missing something, or have an idea? Email me at <a href="mailto:{EMAIL}">{EMAIL}</a>. Every tip helps make Flash better.</p>
+    <p>Snapsule is currently being tested by friends and family. Something not working, missing something, or have an idea? Email me at <a href="mailto:{EMAIL}">{EMAIL}</a>. Every tip helps make Snapsule better.</p>
   </div>
 </div></section>
 ''')
 
-P["zh"]["over.html"] = ("关于我 – Flash", "Flash 的开发者是谁，以及它是怎么开始的。", f'''
+P["zh"]["over.html"] = ("关于我 – Snapsule", "Snapsule 的开发者是谁，以及它是怎么开始的。", f'''
 <section><div class="wrap over">
-  <figure class="polaroid portret"><img src="images/thom.jpg" alt="Thom，Flash 的开发者"><figcaption>Thom<span>开发者</span></figcaption></figure>
+  <figure class="polaroid portret"><img src="images/thom.jpg" alt="Thom，Snapsule 的开发者"><figcaption>Thom<span>开发者</span></figcaption></figure>
   <div>
     <h1>你好，我是 Thom</h1>
-    <p class="inleiding">我是一名建筑工程专业的学生，Flash 是我在学业之余的个人项目。</p>
-    <h2 style="margin-top:40px">Flash 的由来</h2>
+    <p class="inleiding">我是一名建筑工程专业的学生，Snapsule 是我在学业之余的个人项目。</p>
+    <h2 style="margin-top:40px">Snapsule 的由来</h2>
     <p>每次生日、旅行或派对之后都是同样的情况：每个人都拍了照片，但它们从来没有汇集到一起。照片散落在各自的手机和群聊里，一周之后就再也没人看了。</p>
-    <p>我想自己开发一个应用，于是选了我最喜欢的点子：一个共享的回忆胶囊。一起填满，以后再打开。Flash 就这样诞生了。</p>
+    <p>我想自己开发一个应用，于是选了我最喜欢的点子：一个共享的回忆胶囊。一起填满，以后再打开。Snapsule 就这样诞生了。</p>
     <h2 style="margin-top:40px">我想听听你的想法</h2>
-    <p>Flash 目前正在由亲友测试。有什么不好用、缺少什么功能，或者有新点子？请发邮件给我：<a href="mailto:{EMAIL}">{EMAIL}</a>。每一条建议都能让 Flash 变得更好。</p>
+    <p>Snapsule 目前正在由亲友测试。有什么不好用、缺少什么功能，或者有新点子？请发邮件给我：<a href="mailto:{EMAIL}">{EMAIL}</a>。每一条建议都能让 Snapsule 变得更好。</p>
   </div>
 </div></section>
 ''')
 
 # ───────────────────────────── Support ─────────────────────────────
 
-P["nl"]["support.html"] = ("Support – Flash", "Hulp en contact voor Flash.", f'''
+P["nl"]["support.html"] = ("Support – Snapsule", "Hulp en contact voor Snapsule.", f'''
 <section><div class="wrap smal tekst">
   <h1>Support</h1>
-  <p class="inleiding">Hulp nodig bij Flash? Hier vind je de antwoorden op de meest gestelde vragen.</p>
+  <p class="inleiding">Hulp nodig bij Snapsule? Hier vind je de antwoorden op de meest gestelde vragen.</p>
   <h2>Hoe doe ik mee met een evenement?</h2>
-  <p>Vraag de maker om een code. Tik in Flash op meedoen en vul de code in. Met een deelnemerscode kun je herinneringen toevoegen; met een kijkcode zie je alleen het eindresultaat.</p>
+  <p>Vraag de maker om een code. Tik in Snapsule op meedoen en vul de code in. Met een deelnemerscode kun je herinneringen toevoegen; met een kijkcode zie je alleen het eindresultaat.</p>
   <h2>Waarom zie ik de foto's van anderen niet?</h2>
   <p>Het evenement is nog verzegeld. Je ziet alleen wat je zelf hebt toegevoegd. Op de openingsdag zie je alles.</p>
   <h2>Ik ben mijn wachtwoord kwijt</h2>
@@ -552,12 +552,12 @@ P["nl"]["support.html"] = ("Support – Flash", "Hulp en contact voor Flash.", f
 </div></section>
 ''')
 
-P["en"]["support.html"] = ("Support – Flash", "Help and contact for Flash.", f'''
+P["en"]["support.html"] = ("Support – Snapsule", "Help and contact for Snapsule.", f'''
 <section><div class="wrap smal tekst">
   <h1>Support</h1>
-  <p class="inleiding">Need help with Flash? Here you'll find answers to the most frequently asked questions.</p>
+  <p class="inleiding">Need help with Snapsule? Here you'll find answers to the most frequently asked questions.</p>
   <h2>How do I join an event?</h2>
-  <p>Ask the creator for a code. In Flash, tap join and enter the code. With a participant code you can add memories; with a viewer code you only see the end result.</p>
+  <p>Ask the creator for a code. In Snapsule, tap join and enter the code. With a participant code you can add memories; with a viewer code you only see the end result.</p>
   <h2>Why can't I see other people's photos?</h2>
   <p>The event is still sealed. You only see what you added yourself. On the opening day you'll see everything.</p>
   <h2>I forgot my password</h2>
@@ -569,12 +569,12 @@ P["en"]["support.html"] = ("Support – Flash", "Help and contact for Flash.", f
 </div></section>
 ''')
 
-P["zh"]["support.html"] = ("支持 – Flash", "Flash 的帮助与联系方式。", f'''
+P["zh"]["support.html"] = ("支持 – Snapsule", "Snapsule 的帮助与联系方式。", f'''
 <section><div class="wrap smal tekst">
   <h1>支持</h1>
-  <p class="inleiding">使用 Flash 时需要帮助？这里有常见问题的解答。</p>
+  <p class="inleiding">使用 Snapsule 时需要帮助？这里有常见问题的解答。</p>
   <h2>如何加入活动？</h2>
-  <p>向活动创建者索取邀请码。在 Flash 中点击“加入”并输入邀请码。使用参与者邀请码可以添加回忆；使用观看者邀请码只能看到最终结果。</p>
+  <p>向活动创建者索取邀请码。在 Snapsule 中点击“加入”并输入邀请码。使用参与者邀请码可以添加回忆；使用观看者邀请码只能看到最终结果。</p>
   <h2>为什么我看不到别人的照片？</h2>
   <p>活动仍处于封存状态。你只能看到自己添加的内容。到了开启日，你就能看到全部。</p>
   <h2>我忘记了密码</h2>
@@ -588,13 +588,13 @@ P["zh"]["support.html"] = ("支持 – Flash", "Flash 的帮助与联系方式�
 
 # ───────────────────────────── Frans ─────────────────────────────
 
-P["fr"]["index.html"] = ("Application Flash – l'appareil photo jetable partagé pour tes événements",
-"Flash est une application iPhone : un appareil photo jetable partagé pour ton anniversaire, ton voyage ou ta fête. Chacun ajoute des photos, des citations et des messages, et tout reste scellé jusqu'au jour de l'ouverture.", f'''
+P["fr"]["index.html"] = ("Application Snapsule – l'appareil photo jetable partagé pour tes événements",
+"Snapsule est une application iPhone : un appareil photo jetable partagé pour ton anniversaire, ton voyage ou ta fête. Chacun ajoute des photos, des citations et des messages, et tout reste scellé jusqu'au jour de l'ouverture.", f'''
 <div class="wrap held">
   <div>
     <span class="status">En test avec les amis et la famille</span>
     <h1>Tout le monde prend des photos. Tu découvres tout plus tard.</h1>
-    <p class="inleiding">Flash est un appareil photo jetable partagé pour ton anniversaire, ton voyage ou ta fête. Chacun ajoute des photos, des citations et des messages, et tout reste scellé jusqu'au jour où l'événement s'ouvre.</p>
+    <p class="inleiding">Snapsule est un appareil photo jetable partagé pour ton anniversaire, ton voyage ou ta fête. Chacun ajoute des photos, des citations et des messages, et tout reste scellé jusqu'au jour où l'événement s'ouvre.</p>
     <div class="knoppen"><a class="knop vol" href="voorbeeld-fr.html">Voir un exemple</a><a class="knop rand" href="#zo-werkt-het">Comment ça marche</a></div>
   </div>
   <div class="stapel" aria-hidden="true">
@@ -614,17 +614,17 @@ P["fr"]["index.html"] = ("Application Flash – l'appareil photo jetable partag�
 </div></section>
 
 <section><div class="wrap">
-  <h2>Pourquoi Flash est différent</h2>
+  <h2>Pourquoi Snapsule est différent</h2>
   <div class="kenmerken">
     <div><h3>Scellé jusqu'à l'ouverture</h3><p>Tu ne vois que ce que tu ajoutes toi-même. Le reste reste une surprise, comme une pellicule qui doit encore être développée.</p></div>
-    <div><h3>Seulement ton groupe</h3><p>Un événement compte 15 personnes maximum. Personne d'autre ne peut le trouver ni le voir.</p></div>
+    <div><h3>Seulement ton groupe</h3><p>Un événement compte 20 personnes maximum (grand : 50). Personne d'autre ne peut le trouver ni le voir.</p></div>
     <div><h3>Plus que des photos</h3><p>Garde aussi ce qui a été dit, ou écris un message à vous-mêmes dans le futur.</p></div>
-    <div><h3>Directement dans ta galerie</h3><p>Quand l'événement s'ouvre, Flash met toutes les photos dans un album sur ton téléphone.</p></div>
+    <div><h3>Directement dans ta galerie</h3><p>Quand l'événement s'ouvre, Snapsule met toutes les photos dans un album sur ton téléphone.</p></div>
   </div>
 </div></section>
 ''')
 
-P["fr"]["voorbeeld.html"] = ("Exemple – Flash", "Voici à quoi ressemble un événement ouvert dans Flash.", f'''
+P["fr"]["voorbeeld.html"] = ("Exemple – Snapsule", "Voici à quoi ressemble un événement ouvert dans Snapsule.", f'''
 <section><div class="wrap">
   <h1>Voici à quoi ressemble un événement ouvert</h1>
   <p class="inleiding">Voici un exemple avec des prénoms inventés : un week-end entre amis, le jour où il s'ouvre.</p>
@@ -681,58 +681,58 @@ P["fr"]["voorbeeld.html"] = ("Exemple – Flash", "Voici à quoi ressemble un é
 </div></section>
 ''')
 
-P["fr"]["visie.html"] = ("Vision – Flash", "Pourquoi Flash existe et où va le projet.", '''
+P["fr"]["visie.html"] = ("Vision – Snapsule", "Pourquoi Snapsule existe et où va le projet.", '''
 <section><div class="wrap">
   <h1>Vision</h1>
-  <p class="inleiding">Pourquoi Flash existe et où va le projet.</p>
+  <p class="inleiding">Pourquoi Snapsule existe et où va le projet.</p>
 </div></section>
 
 <section><div class="wrap">
-  <p class="uitspraak">Les plus beaux moments se vivent ensemble. Flash fait en sorte que vous les revoyiez ensemble aussi.</p>
+  <p class="uitspraak">Les plus beaux moments se vivent ensemble. Snapsule fait en sorte que vous les revoyiez ensemble aussi.</p>
 </div></section>
 
 <section><div class="wrap">
-  <h2>Ce que défend Flash</h2>
+  <h2>Ce que défend Snapsule</h2>
   <div class="principes">
     <div><h3>Vivre d'abord</h3><p>Comme tu ne vois les photos que plus tard, tu n'as pas besoin de regarder ton téléphone toute la soirée pour voir ce que les autres publient. Tu vis le moment et tu le revois plus tard.</p></div>
-    <div><h3>Se souvenir ensemble</h3><p>Après un week-end, les photos sont éparpillées sur dix téléphones. Flash les rassemble, avec ce qui a été dit.</p></div>
-    <div><h3>Le retour de la surprise</h3><p>Avant, on attendait des jours le développement de sa pellicule. Flash fait revivre ce sentiment : le jour de l'ouverture est une petite fête en soi.</p></div>
+    <div><h3>Se souvenir ensemble</h3><p>Après un week-end, les photos sont éparpillées sur dix téléphones. Snapsule les rassemble, avec ce qui a été dit.</p></div>
+    <div><h3>Le retour de la surprise</h3><p>Avant, on attendait des jours le développement de sa pellicule. Snapsule fait revivre ce sentiment : le jour de l'ouverture est une petite fête en soi.</p></div>
     <div><h3>Privé et honnête</h3><p>Pas de publicité, pas d'abonnés, pas de profils publics. Tes souvenirs sont uniquement pour les personnes qui étaient là. Les invités participent toujours gratuitement.</p></div>
   </div>
 </div></section>
 
 <section><div class="wrap">
-  <h2>Où en est Flash</h2>
+  <h2>Où en est Snapsule</h2>
   <ol class="tijdlijn">
     <li><strong>L'application est construite</strong><p>Les événements, les codes d'invitation, les photos, les citations, les messages et le jour de l'ouverture fonctionnent.</p></li>
-    <li class="nu"><strong>Maintenant : tests avec les amis et la famille</strong><p>Un petit groupe utilise Flash lors de vrais événements et donne son avis.</p></li>
+    <li class="nu"><strong>Maintenant : tests avec les amis et la famille</strong><p>Un petit groupe utilise Snapsule lors de vrais événements et donne son avis.</p></li>
     <li><strong>Améliorer grâce aux retours</strong><p>Ce qui manque aux testeurs ou ce qu'ils trouvent difficile est corrigé en premier.</p></li>
-    <li><strong>Lancement sur l'App Store</strong><p>Ensuite, tout le monde avec un iPhone pourra télécharger Flash.</p></li>
+    <li><strong>Lancement sur l'App Store</strong><p>Ensuite, tout le monde avec un iPhone pourra télécharger Snapsule.</p></li>
   </ol>
 </div></section>
 ''')
 
-P["fr"]["over.html"] = ("À propos – Flash", "Qui fait Flash et comment tout a commencé.", f'''
+P["fr"]["over.html"] = ("À propos – Snapsule", "Qui fait Snapsule et comment tout a commencé.", f'''
 <section><div class="wrap over">
-  <figure class="polaroid portret"><img src="images/thom.jpg" alt="Thom, le créateur de Flash"><figcaption>Thom<span>créateur</span></figcaption></figure>
+  <figure class="polaroid portret"><img src="images/thom.jpg" alt="Thom, le créateur de Snapsule"><figcaption>Thom<span>créateur</span></figcaption></figure>
   <div>
     <h1>Salut, moi c'est Thom</h1>
-    <p class="inleiding">J'étudie le génie civil et la construction, et Flash est mon propre projet, à côté de mes études.</p>
-    <h2 style="margin-top:40px">Comment Flash a commencé</h2>
+    <p class="inleiding">J'étudie le génie civil et la construction, et Snapsule est mon propre projet, à côté de mes études.</p>
+    <h2 style="margin-top:40px">Comment Snapsule a commencé</h2>
     <p>Après chaque anniversaire, vacances ou fête, c'est la même histoire : tout le monde a des photos, mais elles ne sont jamais réunies. Elles restent éparpillées sur les téléphones et dans les groupes de discussion, et au bout d'une semaine, plus personne ne les regarde.</p>
-    <p>Je voulais créer moi-même une application et j'ai choisi l'idée qui me plaisait le plus : une capsule de souvenirs partagée. La remplir ensemble, l'ouvrir plus tard. C'est ainsi qu'est né Flash.</p>
+    <p>Je voulais créer moi-même une application et j'ai choisi l'idée qui me plaisait le plus : une capsule de souvenirs partagée. La remplir ensemble, l'ouvrir plus tard. C'est ainsi qu'est né Snapsule.</p>
     <h2 style="margin-top:40px">Ce que j'aimerais savoir</h2>
-    <p>Flash est en cours de test par des amis et la famille. Quelque chose ne fonctionne pas, il te manque quelque chose ou tu as une idée ? Écris-moi à <a href="mailto:{EMAIL}">{EMAIL}</a>. Chaque conseil aide à améliorer Flash.</p>
+    <p>Snapsule est en cours de test par des amis et la famille. Quelque chose ne fonctionne pas, il te manque quelque chose ou tu as une idée ? Écris-moi à <a href="mailto:{EMAIL}">{EMAIL}</a>. Chaque conseil aide à améliorer Snapsule.</p>
   </div>
 </div></section>
 ''')
 
-P["fr"]["support.html"] = ("Aide – Flash", "Aide et contact pour Flash.", f'''
+P["fr"]["support.html"] = ("Aide – Snapsule", "Aide et contact pour Snapsule.", f'''
 <section><div class="wrap smal tekst">
   <h1>Aide</h1>
-  <p class="inleiding">Besoin d'aide avec Flash ? Tu trouveras ici les réponses aux questions les plus fréquentes.</p>
+  <p class="inleiding">Besoin d'aide avec Snapsule ? Tu trouveras ici les réponses aux questions les plus fréquentes.</p>
   <h2>Comment rejoindre un événement ?</h2>
-  <p>Demande un code au créateur. Dans Flash, appuie sur rejoindre et saisis le code. Avec un code participant, tu peux ajouter des souvenirs ; avec un code spectateur, tu vois seulement le résultat final.</p>
+  <p>Demande un code au créateur. Dans Snapsule, appuie sur rejoindre et saisis le code. Avec un code participant, tu peux ajouter des souvenirs ; avec un code spectateur, tu vois seulement le résultat final.</p>
   <h2>Pourquoi je ne vois pas les photos des autres ?</h2>
   <p>L'événement est encore scellé. Tu ne vois que ce que tu as ajouté toi-même. Le jour de l'ouverture, tu verras tout.</p>
   <h2>J'ai oublié mon mot de passe</h2>
@@ -746,13 +746,13 @@ P["fr"]["support.html"] = ("Aide – Flash", "Aide et contact pour Flash.", f'''
 
 # ───────────────────────────── Spaans ─────────────────────────────
 
-P["es"]["index.html"] = ("App Flash – la cámara desechable compartida para tus eventos",
-"Flash es una app para iPhone: una cámara desechable compartida para tu cumpleaños, viaje o fiesta. Todos añaden fotos, frases y mensajes, y todo queda sellado hasta el día de la apertura.", f'''
+P["es"]["index.html"] = ("App Snapsule – la cámara desechable compartida para tus eventos",
+"Snapsule es una app para iPhone: una cámara desechable compartida para tu cumpleaños, viaje o fiesta. Todos añaden fotos, frases y mensajes, y todo queda sellado hasta el día de la apertura.", f'''
 <div class="wrap held">
   <div>
     <span class="status">En pruebas con amigos y familia</span>
     <h1>Todos hacen fotos. Lo ves todo más tarde.</h1>
-    <p class="inleiding">Flash es una cámara desechable compartida para tu cumpleaños, viaje o fiesta. Todos añaden fotos, frases y mensajes, y todo queda sellado hasta el día en que se abre el evento.</p>
+    <p class="inleiding">Snapsule es una cámara desechable compartida para tu cumpleaños, viaje o fiesta. Todos añaden fotos, frases y mensajes, y todo queda sellado hasta el día en que se abre el evento.</p>
     <div class="knoppen"><a class="knop vol" href="voorbeeld-es.html">Ver un ejemplo</a><a class="knop rand" href="#zo-werkt-het">Cómo funciona</a></div>
   </div>
   <div class="stapel" aria-hidden="true">
@@ -772,17 +772,17 @@ P["es"]["index.html"] = ("App Flash – la cámara desechable compartida para tu
 </div></section>
 
 <section><div class="wrap">
-  <h2>Por qué Flash es diferente</h2>
+  <h2>Por qué Snapsule es diferente</h2>
   <div class="kenmerken">
     <div><h3>Sellado hasta la apertura</h3><p>Solo ves lo que añades tú. El resto sigue siendo una sorpresa, como un carrete que aún hay que revelar.</p></div>
-    <div><h3>Solo tu grupo</h3><p>Un evento tiene como máximo 15 personas. Nadie más puede encontrarlo ni verlo.</p></div>
+    <div><h3>Solo tu grupo</h3><p>Un evento tiene como máximo 20 personas (grande: 50). Nadie más puede encontrarlo ni verlo.</p></div>
     <div><h3>Más que fotos</h3><p>Guarda también lo que se dijo, o escribe un mensaje a vuestro yo del futuro.</p></div>
-    <div><h3>Directo a tu galería</h3><p>Cuando se abre el evento, Flash pone todas las fotos en un álbum de tu teléfono.</p></div>
+    <div><h3>Directo a tu galería</h3><p>Cuando se abre el evento, Snapsule pone todas las fotos en un álbum de tu teléfono.</p></div>
   </div>
 </div></section>
 ''')
 
-P["es"]["voorbeeld.html"] = ("Ejemplo – Flash", "Así es un evento abierto en Flash.", f'''
+P["es"]["voorbeeld.html"] = ("Ejemplo – Snapsule", "Así es un evento abierto en Snapsule.", f'''
 <section><div class="wrap">
   <h1>Así es un evento abierto</h1>
   <p class="inleiding">Este es un ejemplo con nombres inventados: un fin de semana con amigos, el día en que se abre.</p>
@@ -839,58 +839,58 @@ P["es"]["voorbeeld.html"] = ("Ejemplo – Flash", "Así es un evento abierto en 
 </div></section>
 ''')
 
-P["es"]["visie.html"] = ("Visión – Flash", "Por qué existe Flash y hacia dónde va.", '''
+P["es"]["visie.html"] = ("Visión – Snapsule", "Por qué existe Snapsule y hacia dónde va.", '''
 <section><div class="wrap">
   <h1>Visión</h1>
-  <p class="inleiding">Por qué existe Flash y hacia dónde va.</p>
+  <p class="inleiding">Por qué existe Snapsule y hacia dónde va.</p>
 </div></section>
 
 <section><div class="wrap">
-  <p class="uitspraak">Los mejores momentos se viven juntos. Flash hace que también los volváis a ver juntos.</p>
+  <p class="uitspraak">Los mejores momentos se viven juntos. Snapsule hace que también los volváis a ver juntos.</p>
 </div></section>
 
 <section><div class="wrap">
-  <h2>Lo que defiende Flash</h2>
+  <h2>Lo que defiende Snapsule</h2>
   <div class="principes">
     <div><h3>Primero vivirlo</h3><p>Como solo ves las fotos más tarde, no tienes que pasarte la noche mirando el móvil para ver qué publican los demás. Vives el momento y lo recuerdas después.</p></div>
-    <div><h3>Recordar juntos</h3><p>Después de un fin de semana, las fotos están repartidas en diez móviles. Flash las reúne, junto con lo que se dijo.</p></div>
-    <div><h3>Vuelve la sorpresa</h3><p>Antes esperabas días a que revelaran tu carrete. Flash recupera esa sensación: el día de la apertura es una pequeña fiesta en sí misma.</p></div>
+    <div><h3>Recordar juntos</h3><p>Después de un fin de semana, las fotos están repartidas en diez móviles. Snapsule las reúne, junto con lo que se dijo.</p></div>
+    <div><h3>Vuelve la sorpresa</h3><p>Antes esperabas días a que revelaran tu carrete. Snapsule recupera esa sensación: el día de la apertura es una pequeña fiesta en sí misma.</p></div>
     <div><h3>Privado y honesto</h3><p>Sin anuncios, sin seguidores, sin perfiles públicos. Tus recuerdos son solo para las personas que estuvieron allí. Los invitados siempre participan gratis.</p></div>
   </div>
 </div></section>
 
 <section><div class="wrap">
-  <h2>En qué punto está Flash</h2>
+  <h2>En qué punto está Snapsule</h2>
   <ol class="tijdlijn">
     <li><strong>La app está hecha</strong><p>Los eventos, los códigos de invitación, las fotos, las frases, los mensajes y el día de la apertura funcionan.</p></li>
-    <li class="nu"><strong>Ahora: pruebas con amigos y familia</strong><p>Un grupo pequeño usa Flash en eventos reales y da su opinión.</p></li>
+    <li class="nu"><strong>Ahora: pruebas con amigos y familia</strong><p>Un grupo pequeño usa Snapsule en eventos reales y da su opinión.</p></li>
     <li><strong>Mejorar con las opiniones</strong><p>Lo que echan en falta los probadores o les resulta difícil se soluciona primero.</p></li>
-    <li><strong>Lanzamiento en la App Store</strong><p>Después, cualquiera con un iPhone podrá descargar Flash.</p></li>
+    <li><strong>Lanzamiento en la App Store</strong><p>Después, cualquiera con un iPhone podrá descargar Snapsule.</p></li>
   </ol>
 </div></section>
 ''')
 
-P["es"]["over.html"] = ("Sobre mí – Flash", "Quién hace Flash y cómo empezó.", f'''
+P["es"]["over.html"] = ("Sobre mí – Snapsule", "Quién hace Snapsule y cómo empezó.", f'''
 <section><div class="wrap over">
-  <figure class="polaroid portret"><img src="images/thom.jpg" alt="Thom, el creador de Flash"><figcaption>Thom<span>creador</span></figcaption></figure>
+  <figure class="polaroid portret"><img src="images/thom.jpg" alt="Thom, el creador de Snapsule"><figcaption>Thom<span>creador</span></figcaption></figure>
   <div>
     <h1>Hola, soy Thom</h1>
-    <p class="inleiding">Estudio Ingeniería de la Edificación y Flash es mi propio proyecto, además de mis estudios.</p>
-    <h2 style="margin-top:40px">Cómo empezó Flash</h2>
+    <p class="inleiding">Estudio Ingeniería de la Edificación y Snapsule es mi propio proyecto, además de mis estudios.</p>
+    <h2 style="margin-top:40px">Cómo empezó Snapsule</h2>
     <p>Después de cada cumpleaños, viaje o fiesta pasa lo mismo: todos tienen fotos, pero nunca se juntan. Se quedan repartidas en móviles y chats de grupo, y al cabo de una semana nadie las vuelve a mirar.</p>
-    <p>Quería crear una app yo mismo y elegí la idea que más me gustaba: una cápsula de recuerdos compartida. Llenarla juntos, abrirla más tarde. Así nació Flash.</p>
+    <p>Quería crear una app yo mismo y elegí la idea que más me gustaba: una cápsula de recuerdos compartida. Llenarla juntos, abrirla más tarde. Así nació Snapsule.</p>
     <h2 style="margin-top:40px">Lo que me gustaría saber</h2>
-    <p>Ahora mismo Flash lo están probando amigos y familia. ¿Algo no funciona, echas algo en falta o tienes una idea? Escríbeme a <a href="mailto:{EMAIL}">{EMAIL}</a>. Cada sugerencia ayuda a mejorar Flash.</p>
+    <p>Ahora mismo Snapsule lo están probando amigos y familia. ¿Algo no funciona, echas algo en falta o tienes una idea? Escríbeme a <a href="mailto:{EMAIL}">{EMAIL}</a>. Cada sugerencia ayuda a mejorar Snapsule.</p>
   </div>
 </div></section>
 ''')
 
-P["es"]["support.html"] = ("Ayuda – Flash", "Ayuda y contacto de Flash.", f'''
+P["es"]["support.html"] = ("Ayuda – Snapsule", "Ayuda y contacto de Snapsule.", f'''
 <section><div class="wrap smal tekst">
   <h1>Ayuda</h1>
-  <p class="inleiding">¿Necesitas ayuda con Flash? Aquí tienes las respuestas a las preguntas más frecuentes.</p>
+  <p class="inleiding">¿Necesitas ayuda con Snapsule? Aquí tienes las respuestas a las preguntas más frecuentes.</p>
   <h2>¿Cómo me uno a un evento?</h2>
-  <p>Pide un código al creador. En Flash, toca unirse e introduce el código. Con un código de participante puedes añadir recuerdos; con un código de espectador solo ves el resultado final.</p>
+  <p>Pide un código al creador. En Snapsule, toca unirse e introduce el código. Con un código de participante puedes añadir recuerdos; con un código de espectador solo ves el resultado final.</p>
   <h2>¿Por qué no veo las fotos de los demás?</h2>
   <p>El evento sigue sellado. Solo ves lo que has añadido tú. El día de la apertura lo verás todo.</p>
   <h2>He olvidado mi contraseña</h2>

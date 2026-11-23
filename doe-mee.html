@@ -2,69 +2,581 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Doe mee met Flash</title>
+<title>Doe mee met Snapsule</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Je bent uitgenodigd voor een evenement in Flash, de gedeelde wegwerpcamera.">
-<meta property="og:title" content="Je bent uitgenodigd voor een evenement in Flash 📸">
-<meta property="og:description" content="Tik om mee te doen. Iedereen fotografeert, pas later zie je alles.">
+<meta name="description" content="Je bent uitgenodigd voor een evenement in Snapsule, de gedeelde wegwerpcamera.">
+<meta property="og:title" content="Je bent uitgenodigd voor een evenement in Snapsule 📸">
+<meta property="og:description" content="Tik om mee te doen, met de app of gewoon in je browser. Iedereen fotografeert, pas later zie je alles.">
 <meta property="og:image" content="https://thom2005bloem.github.io/flash-app/images/kampvuur_maken.jpg">
 <link rel="stylesheet" href="style.css">
 <style>
-  .uitnodiging{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 20px}
-  .kaart{max-width:420px;width:100%;text-align:center;display:flex;flex-direction:column;gap:18px}
+  .uitnodiging{min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:40px 20px 60px}
+  .kaart{max-width:460px;width:100%;display:flex;flex-direction:column;gap:16px}
+  .midden{text-align:center}
   .flits{width:72px;height:72px;margin:0 auto;border-radius:50%;background:var(--flits);display:grid;place-items:center;font-size:34px;box-shadow:0 0 0 10px rgba(217,58,63,.18)}
-  .uitnodiging h1{font-size:clamp(30px,7vw,40px)}
-  .code{font:800 34px/1 var(--rond);letter-spacing:6px;background:var(--vlak);border:1px solid var(--lijn);border-radius:16px;padding:18px;color:var(--papier)}
-  .knop{display:block;text-align:center;font-size:18px;padding:18px}
-  .klein{color:var(--grijs);font-size:15px;max-width:none}
-  .fout{color:#FF8A8D}
+  .uitnodiging h1{font-size:clamp(28px,7vw,38px);margin:0}
+  .uitnodiging h2{font-size:22px;margin:8px 0 0}
+  .code{font:800 30px/1 var(--rond);letter-spacing:6px;background:var(--vlak);border:1px solid var(--lijn);border-radius:16px;padding:16px;text-align:center}
+  .knop{display:block;width:100%;text-align:center;font-size:18px;padding:16px;cursor:pointer;border:0;font-family:inherit}
+  .knop[disabled]{opacity:.5;cursor:default}
+  .klein{color:var(--grijs);font-size:15px;margin:0}
+  .fout{color:#FF8A8D;font-size:15px;margin:0}
+  .blok{background:var(--vlak);border:1px solid var(--lijn);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
+  .veld{width:100%;background:var(--nacht);color:var(--papier);border:1px solid var(--lijn);border-radius:12px;padding:14px;font:16px var(--tekst)}
+  textarea.veld{min-height:90px;resize:vertical}
+  .vink{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--grijs)}
+  .vink input{width:22px;height:22px;margin-top:2px;accent-color:var(--flits)}
+  .rij{display:flex;gap:10px}
+  .rij>*{flex:1}
+  .tab{background:transparent;border:1px solid var(--lijn);color:var(--papier);border-radius:999px;padding:10px;font:600 15px var(--tekst);cursor:pointer}
+  .tab.aan{background:var(--flits);border-color:var(--flits)}
+  .raster{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .raster figure{margin:0;background:var(--papier);padding:8px 8px 10px;border-radius:4px;color:var(--nacht)}
+  .raster figure:nth-child(odd){transform:rotate(-1.2deg)}
+  .raster figure:nth-child(even){transform:rotate(1deg)}
+  .raster img,.raster video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:2px;background:#ddd;cursor:pointer}
+  .raster figcaption{font-size:12px;color:#4A5170;margin-top:6px}
+  .tekstkaart{background:var(--vlak);border-radius:16px;padding:16px}
+  .tekstkaart p{margin:0 0 6px}
+  .laag{position:fixed;inset:0;background:rgba(16,20,42,.9);display:none;align-items:center;justify-content:center;padding:24px;z-index:9}
+  .laag.aan{display:flex}
+  .laag .blok{max-width:360px;text-align:center}
+  .draai{width:36px;height:36px;border:4px solid var(--lijn);border-top-color:var(--papier);border-radius:50%;margin:0 auto;animation:draai 1s linear infinite}
+  @keyframes draai{to{transform:rotate(360deg)}}
+  .groot{position:fixed;inset:0;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;z-index:10;flex-direction:column;gap:12px;padding:16px}
+  .groot.aan{display:flex}
+  .groot img{max-height:80vh;object-fit:contain}
+  .verborgen{display:none!important}
 </style>
 </head>
 <body>
 <main class="uitnodiging">
-  <div class="kaart">
+  <div class="kaart" id="app">
     <div class="flits" aria-hidden="true">📸</div>
-    <h1 id="titel">Je bent uitgenodigd!</h1>
-    <p class="klein" id="uitleg">Doe mee met een evenement in Flash, de gedeelde wegwerpcamera.</p>
-    <div class="code" id="code" aria-label="Code">—</div>
-    <a class="knop vol" id="open" href="#">Open in Flash</a>
-    <p class="klein" id="hulp">Gebeurt er niets? Open Flash, tik op <strong>Meedoen met een code</strong> en vul de code hierboven in.</p>
-    <p class="klein" id="geenapp">Heb je Flash nog niet? Flash is nu in testfase. Vraag degene die je uitnodigde om een TestFlight-uitnodiging.</p>
+    <div class="midden"><h1 id="titel">…</h1></div>
+    <div id="inhoud"></div>
   </div>
 </main>
+<div class="laag" id="laag" role="status" aria-live="polite"><div class="blok"><div class="draai"></div><p id="laagTitel" style="margin:0;font-weight:700"></p><p class="klein" id="laagTekst"></p></div></div>
+<div class="groot" id="groot"><img id="grootBeeld" alt=""><a class="knop vol" id="grootOpslaan" download style="max-width:320px">↓</a><p class="klein" id="grootSluit"></p></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 (function () {
+  "use strict";
+  var SUPABASE_URL = "https://oqeywyzwbwkauqjxvlgi.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_YYo4Yp8Pc52MUGEAw3iebw_pbg5yD70";
+  var VOORWAARDEN_VERSIE = "2026-11-23";
+  var BUCKET = "herinneringen";
+
+  // ───── Teksten in vijf talen ─────
   var T = {
-    nl: ["Je bent uitgenodigd!", "Doe mee met een evenement in Flash, de gedeelde wegwerpcamera.", "Open in Flash", "Gebeurt er niets? Open Flash, tik op <strong>Meedoen met een code</strong> en vul de code hierboven in.", "Heb je Flash nog niet? Flash is nu in testfase. Vraag degene die je uitnodigde om een TestFlight-uitnodiging.", "Deze link mist een code. Vraag om een nieuwe uitnodiging."],
-    en: ["You're invited!", "Join an event in Flash, the shared disposable camera.", "Open in Flash", "Nothing happening? Open Flash, tap <strong>Join with a code</strong> and enter the code above.", "Don't have Flash yet? Flash is in testing. Ask the person who invited you for a TestFlight invite.", "This link is missing a code. Ask for a new invite."],
-    fr: ["Tu es invité !", "Rejoins un événement dans Flash, l'appareil photo jetable partagé.", "Ouvrir dans Flash", "Rien ne se passe ? Ouvre Flash, appuie sur <strong>Rejoindre avec un code</strong> et saisis le code ci-dessus.", "Tu n'as pas encore Flash ? Flash est en phase de test. Demande une invitation TestFlight à la personne qui t'a invité.", "Ce lien n'a pas de code. Demande une nouvelle invitation."],
-    es: ["¡Estás invitado!", "Únete a un evento en Flash, la cámara desechable compartida.", "Abrir en Flash", "¿No pasa nada? Abre Flash, toca <strong>Unirse con un código</strong> e introduce el código de arriba.", "¿Aún no tienes Flash? Flash está en fase de pruebas. Pide una invitación de TestFlight a quien te invitó.", "A este enlace le falta un código. Pide una nueva invitación."],
-    zh: ["你被邀请了！", "加入 Flash 中的一个活动——共享的一次性相机。", "在 Flash 中打开", "没有反应？打开 Flash，点击<strong>使用邀请码加入</strong>，然后输入上面的邀请码。", "还没有 Flash？Flash 正在测试中。请向邀请你的人索取 TestFlight 邀请。", "此链接缺少邀请码。请索取新的邀请。"]
+    nl: {
+      uitgenodigd: "Je bent uitgenodigd!",
+      uitleg: "Doe mee met een evenement in Snapsule, de gedeelde wegwerpcamera.",
+      openApp: "Open in de Snapsule-app",
+      viaWeb: "Doe mee in je browser",
+      viaWebUitleg: "Geen iPhone of geen app? Doe gewoon mee in je browser, ook op Android.",
+      geenCode: "Deze link mist een code. Vraag om een nieuwe uitnodiging.",
+      naamVraag: "Hoe heet je?",
+      naamUitleg: "Zo zien de anderen wie wat heeft toegevoegd.",
+      naam: "Je naam",
+      akkoord: "Ik ga akkoord met de <a href='{v}' target='_blank'>gebruiksvoorwaarden</a> en het <a href='{p}' target='_blank'>privacybeleid</a>.",
+      verder: "Verder",
+      vulNaam: "Vul je naam in.",
+      vinkAan: "Vink het vakje aan om verder te gaan.",
+      codeFout: "Deze code bestaat niet (meer). Vraag om een nieuwe uitnodiging.",
+      laden: "Even laden…",
+      nogNiet: "Het evenement begint op {d}. Kom dan terug via deze link.",
+      verzegeld: "Verzegeld tot {d}",
+      jijHebt: "Je hebt {n} herinnering(en) toegevoegd. Niemand ziet iets tot het evenement opengaat, ook jij niet.",
+      kijker: "Je bent kijker: je ziet alles zodra het evenement opengaat.",
+      fotos: "Foto's", quote: "Quote", bericht: "Bericht",
+      kiesFotos: "Kies foto's",
+      quoteTekst: "Wat werd er gezegd?", wieZei: "Wie zei het? (optioneel)",
+      berichtTekst: "Een bericht voor later…",
+      verzegel: "Verzegelen",
+      geduldTitel: "Even geduld…",
+      geduldTekst: "Snapsule zet je foto's op volgorde van tijd en voegt ze toe aan het evenement. Bij veel foto's kan dit even duren.",
+      fotoVan: "Foto {i} van {n}",
+      gelukt: "Verzegeld! 📸",
+      agenda: "Zet de openingsdag in je agenda",
+      bewaarLink: "Bewaar deze pagina (of zet hem op je beginscherm): via deze link kom je later terug.",
+      open: "Het evenement is open!",
+      leeg: "Er zitten (nog) geen herinneringen in dit evenement.",
+      van: "van {n}",
+      opslaan: "Opslaan op je telefoon",
+      sluiten: "Tik om te sluiten",
+      bewaren: "Dit evenement wordt op {d} verwijderd. Sla de foto's die je wilt houden op tijd op.",
+      mislukt: "Dat lukte niet: {e}",
+      vol: "Dit evenement zit vol.",
+      max30: "Je kunt maximaal 30 foto's per persoon in dit evenement zetten.",
+      max10: "Dit is een gratis evenement: iedereen kan maximaal 10 foto's en video's toevoegen.",
+      nietNu: "Toevoegen kan alleen tussen de start en het openen van het evenement.",
+      anoniemUit: "Meedoen via de browser is nog niet beschikbaar. Gebruik de Snapsule-app of probeer het later opnieuw.",
+      privacy: "Privacy", voorwaarden: "Voorwaarden"
+    },
+    en: {
+      uitgenodigd: "You're invited!",
+      uitleg: "Join an event in Snapsule, the shared disposable camera.",
+      openApp: "Open in the Snapsule app",
+      viaWeb: "Join in your browser",
+      viaWebUitleg: "No iPhone or no app? Just join in your browser, on Android too.",
+      geenCode: "This link is missing a code. Ask for a new invite.",
+      naamVraag: "What's your name?",
+      naamUitleg: "So the others can see who added what.",
+      naam: "Your name",
+      akkoord: "I agree to the <a href='{v}' target='_blank'>terms of use</a> and the <a href='{p}' target='_blank'>privacy policy</a>.",
+      verder: "Continue",
+      vulNaam: "Enter your name.",
+      vinkAan: "Tick the box to continue.",
+      codeFout: "This code doesn't exist (anymore). Ask for a new invite.",
+      laden: "Loading…",
+      nogNiet: "The event starts on {d}. Come back via this link then.",
+      verzegeld: "Sealed until {d}",
+      jijHebt: "You've added {n} memory/memories. Nobody sees anything until the event opens, not even you.",
+      kijker: "You're a viewer: you'll see everything once the event opens.",
+      fotos: "Photos", quote: "Quote", bericht: "Message",
+      kiesFotos: "Choose photos",
+      quoteTekst: "What was said?", wieZei: "Who said it? (optional)",
+      berichtTekst: "A message for later…",
+      verzegel: "Seal",
+      geduldTitel: "One moment…",
+      geduldTekst: "Snapsule is putting your photos in the order they were taken and adding them to the event. With lots of photos this can take a moment.",
+      fotoVan: "Photo {i} of {n}",
+      gelukt: "Sealed! 📸",
+      agenda: "Add the opening day to your calendar",
+      bewaarLink: "Save this page (or add it to your home screen): this link brings you back later.",
+      open: "The event is open!",
+      leeg: "There are no memories in this event (yet).",
+      van: "by {n}",
+      opslaan: "Save to your phone",
+      sluiten: "Tap to close",
+      bewaren: "This event will be deleted on {d}. Save the photos you want to keep in time.",
+      mislukt: "That didn't work: {e}",
+      vol: "This event is full.",
+      max30: "You can add up to 30 photos per person to this event.",
+      max10: "This is a free event: everyone can add up to 10 photos and videos.",
+      nietNu: "You can only add things between the start and the opening of the event.",
+      anoniemUit: "Joining in the browser isn't available yet. Use the Snapsule app or try again later.",
+      privacy: "Privacy", voorwaarden: "Terms"
+    },
+    fr: {
+      uitgenodigd: "Tu es invité !",
+      uitleg: "Rejoins un événement dans Snapsule, l'appareil photo jetable partagé.",
+      openApp: "Ouvrir dans l'app Snapsule",
+      viaWeb: "Participer dans ton navigateur",
+      viaWebUitleg: "Pas d'iPhone ou pas d'app ? Participe simplement dans ton navigateur, aussi sur Android.",
+      geenCode: "Ce lien n'a pas de code. Demande une nouvelle invitation.",
+      naamVraag: "Comment t'appelles-tu ?",
+      naamUitleg: "Ainsi, les autres voient qui a ajouté quoi.",
+      naam: "Ton prénom",
+      akkoord: "J'accepte les <a href='{v}' target='_blank'>conditions d'utilisation</a> et la <a href='{p}' target='_blank'>politique de confidentialité</a>.",
+      verder: "Continuer",
+      vulNaam: "Indique ton prénom.",
+      vinkAan: "Coche la case pour continuer.",
+      codeFout: "Ce code n'existe pas (ou plus). Demande une nouvelle invitation.",
+      laden: "Chargement…",
+      nogNiet: "L'événement commence le {d}. Reviens alors via ce lien.",
+      verzegeld: "Scellé jusqu'au {d}",
+      jijHebt: "Tu as ajouté {n} souvenir(s). Personne ne voit rien avant l'ouverture, pas même toi.",
+      kijker: "Tu es spectateur : tu verras tout dès l'ouverture de l'événement.",
+      fotos: "Photos", quote: "Citation", bericht: "Message",
+      kiesFotos: "Choisir des photos",
+      quoteTekst: "Qu'est-ce qui a été dit ?", wieZei: "Qui l'a dit ? (facultatif)",
+      berichtTekst: "Un message pour plus tard…",
+      verzegel: "Sceller",
+      geduldTitel: "Un instant…",
+      geduldTekst: "Snapsule classe tes photos dans l'ordre où elles ont été prises et les ajoute à l'événement. Avec beaucoup de photos, cela peut prendre un moment.",
+      fotoVan: "Photo {i} sur {n}",
+      gelukt: "Scellé ! 📸",
+      agenda: "Ajouter le jour d'ouverture à ton agenda",
+      bewaarLink: "Garde cette page (ou ajoute-la à ton écran d'accueil) : ce lien te permet de revenir plus tard.",
+      open: "L'événement est ouvert !",
+      leeg: "Il n'y a (encore) aucun souvenir dans cet événement.",
+      van: "de {n}",
+      opslaan: "Enregistrer sur ton téléphone",
+      sluiten: "Appuie pour fermer",
+      bewaren: "Cet événement sera supprimé le {d}. Enregistre à temps les photos que tu veux garder.",
+      mislukt: "Ça n'a pas marché : {e}",
+      vol: "Cet événement est complet.",
+      max30: "Tu peux ajouter jusqu'à 30 photos par personne à cet événement.",
+      max10: "C'est un événement gratuit : chacun peut ajouter jusqu'à 10 photos et vidéos.",
+      nietNu: "On ne peut ajouter qu'entre le début et l'ouverture de l'événement.",
+      anoniemUit: "Participer dans le navigateur n'est pas encore possible. Utilise l'app Snapsule ou réessaie plus tard.",
+      privacy: "Confidentialité", voorwaarden: "Conditions"
+    },
+    es: {
+      uitgenodigd: "¡Estás invitado!",
+      uitleg: "Únete a un evento en Snapsule, la cámara desechable compartida.",
+      openApp: "Abrir en la app Snapsule",
+      viaWeb: "Únete desde el navegador",
+      viaWebUitleg: "¿Sin iPhone o sin la app? Únete desde el navegador, también en Android.",
+      geenCode: "A este enlace le falta un código. Pide una nueva invitación.",
+      naamVraag: "¿Cómo te llamas?",
+      naamUitleg: "Así los demás ven quién ha añadido qué.",
+      naam: "Tu nombre",
+      akkoord: "Acepto los <a href='{v}' target='_blank'>términos de uso</a> y la <a href='{p}' target='_blank'>política de privacidad</a>.",
+      verder: "Continuar",
+      vulNaam: "Escribe tu nombre.",
+      vinkAan: "Marca la casilla para continuar.",
+      codeFout: "Este código no existe (ya). Pide una nueva invitación.",
+      laden: "Cargando…",
+      nogNiet: "El evento empieza el {d}. Vuelve entonces con este enlace.",
+      verzegeld: "Sellado hasta el {d}",
+      jijHebt: "Has añadido {n} recuerdo(s). Nadie ve nada hasta que se abra el evento, ni siquiera tú.",
+      kijker: "Eres espectador: lo verás todo cuando se abra el evento.",
+      fotos: "Fotos", quote: "Frase", bericht: "Mensaje",
+      kiesFotos: "Elegir fotos",
+      quoteTekst: "¿Qué se dijo?", wieZei: "¿Quién lo dijo? (opcional)",
+      berichtTekst: "Un mensaje para más adelante…",
+      verzegel: "Sellar",
+      geduldTitel: "Un momento…",
+      geduldTekst: "Snapsule está ordenando tus fotos según cuándo se hicieron y añadiéndolas al evento. Con muchas fotos puede tardar un poco.",
+      fotoVan: "Foto {i} de {n}",
+      gelukt: "¡Sellado! 📸",
+      agenda: "Añade el día de apertura a tu calendario",
+      bewaarLink: "Guarda esta página (o añádela a tu pantalla de inicio): con este enlace vuelves más tarde.",
+      open: "¡El evento está abierto!",
+      leeg: "Este evento no tiene recuerdos (todavía).",
+      van: "de {n}",
+      opslaan: "Guardar en tu teléfono",
+      sluiten: "Toca para cerrar",
+      bewaren: "Este evento se eliminará el {d}. Guarda a tiempo las fotos que quieras conservar.",
+      mislukt: "No ha funcionado: {e}",
+      vol: "Este evento está completo.",
+      max30: "Puedes añadir hasta 30 fotos por persona a este evento.",
+      max10: "Este es un evento gratuito: cada persona puede añadir hasta 10 fotos y vídeos.",
+      nietNu: "Solo se puede añadir entre el inicio y la apertura del evento.",
+      anoniemUit: "Unirse desde el navegador aún no está disponible. Usa la app Snapsule o inténtalo más tarde.",
+      privacy: "Privacidad", voorwaarden: "Términos"
+    },
+    zh: {
+      uitgenodigd: "你被邀请了！",
+      uitleg: "加入 Snapsule 中的一个活动——共享的一次性相机。",
+      openApp: "在 Snapsule 应用中打开",
+      viaWeb: "在浏览器中加入",
+      viaWebUitleg: "没有 iPhone 或没有安装应用？直接在浏览器中加入即可，安卓手机也可以。",
+      geenCode: "此链接缺少邀请码。请索取新的邀请。",
+      naamVraag: "你叫什么名字？",
+      naamUitleg: "这样其他人就能看到是谁添加了什么。",
+      naam: "你的名字",
+      akkoord: "我同意<a href='{v}' target='_blank'>使用条款</a>和<a href='{p}' target='_blank'>隐私政策</a>。",
+      verder: "继续",
+      vulNaam: "请输入你的名字。",
+      vinkAan: "请勾选此框以继续。",
+      codeFout: "此邀请码不存在（或已失效）。请索取新的邀请。",
+      laden: "加载中…",
+      nogNiet: "活动将于 {d} 开始。届时请通过此链接返回。",
+      verzegeld: "密封至 {d}",
+      jijHebt: "你已添加 {n} 条回忆。活动开启前任何人都看不到，包括你自己。",
+      kijker: "你是观看者：活动开启后你就能看到所有内容。",
+      fotos: "照片", quote: "语录", bericht: "留言",
+      kiesFotos: "选择照片",
+      quoteTekst: "说了什么？", wieZei: "是谁说的？（可选）",
+      berichtTekst: "写给未来的留言…",
+      verzegel: "密封",
+      geduldTitel: "请稍候…",
+      geduldTekst: "Snapsule 正在按拍摄时间排列你的照片并将它们添加到活动中。照片较多时可能需要一点时间。",
+      fotoVan: "第 {i} 张，共 {n} 张",
+      gelukt: "已密封！📸",
+      agenda: "将开启日期添加到日历",
+      bewaarLink: "请保存此页面（或添加到主屏幕）：以后可通过此链接返回。",
+      open: "活动已开启！",
+      leeg: "此活动中（还）没有回忆。",
+      van: "来自 {n}",
+      opslaan: "保存到手机",
+      sluiten: "点击关闭",
+      bewaren: "此活动将于 {d} 被删除。请及时保存你想保留的照片。",
+      mislukt: "操作失败：{e}",
+      vol: "此活动已满员。",
+      max30: "此活动每人最多可添加 30 张照片。",
+      max10: "这是免费活动：每人最多可添加 10 张照片和视频。",
+      nietNu: "只能在活动开始到开启之间添加内容。",
+      anoniemUit: "暂时无法在浏览器中加入。请使用 Snapsule 应用或稍后再试。",
+      privacy: "隐私", voorwaarden: "条款"
+    }
   };
   var taal = (navigator.language || "nl").slice(0, 2).toLowerCase();
-  var t = T[taal] || T.en;
-  document.documentElement.lang = taal in T ? (taal === "zh" ? "zh-Hans" : taal) : "en";
-  document.title = t[0] + " – Flash";
-  document.getElementById("titel").textContent = t[0];
-  document.getElementById("uitleg").textContent = t[1];
-  document.getElementById("open").textContent = t[2];
-  document.getElementById("hulp").innerHTML = t[3];
-  document.getElementById("geenapp").textContent = t[4];
-
-  var code = (new URLSearchParams(location.search).get("code") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8);
-  var knop = document.getElementById("open");
-  if (!code) {
-    document.getElementById("code").textContent = "—";
-    document.getElementById("uitleg").textContent = t[5];
-    document.getElementById("uitleg").className = "klein fout";
-    knop.style.display = "none";
-    return;
+  if (!T[taal]) taal = "en";
+  var L = T[taal];
+  var achter = taal === "nl" ? "" : "-" + taal;
+  var LOCALE = { nl: "nl-NL", en: "en-GB", fr: "fr-FR", es: "es-ES", zh: "zh-CN" }[taal];
+  document.documentElement.lang = taal === "zh" ? "zh-Hans" : taal;
+  document.title = L.uitgenodigd + " – Snapsule";
+  function tx(s, w) { return s.replace(/\{(\w+)\}/g, function (_, k) { return w && w[k] != null ? w[k] : ""; }); }
+  function datum(iso) { return new Date(iso).toLocaleString(LOCALE, { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }); }
+  function el(tag, attrs, kids) {
+    var e = document.createElement(tag);
+    for (var k in attrs || {}) { if (k === "text") e.textContent = attrs[k]; else if (k === "html") e.innerHTML = attrs[k]; else if (k.slice(0, 2) === "on") e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]); }
+    (kids || []).forEach(function (c) { if (c) e.appendChild(c); });
+    return e;
   }
-  document.getElementById("code").textContent = code;
-  var app = "capsuleapp://meedoen?code=" + encodeURIComponent(code);
-  knop.href = app;
-  // Probeer Flash meteen te openen
-  setTimeout(function () { location.href = app; }, 350);
+  var inhoud = document.getElementById("inhoud");
+  function toon(nodes) { inhoud.innerHTML = ""; nodes.forEach(function (n) { if (n) inhoud.appendChild(n); }); }
+  function zetTitel(s) { document.getElementById("titel").textContent = s; }
+  function laag(aan, titel, tekst) {
+    document.getElementById("laag").classList.toggle("aan", aan);
+    if (titel != null) document.getElementById("laagTitel").textContent = titel;
+    if (tekst != null) document.getElementById("laagTekst").textContent = tekst;
+  }
+  function vertaalFout(m) {
+    m = String(m || "");
+    if (/maximaal 30 foto/i.test(m)) return L.max30;
+    if (/gratis evenement/i.test(m)) return L.max10;
+    if (/zit vol/i.test(m)) return L.vol;
+    if (/row-level security|violates/i.test(m)) return L.nietNu;
+    if (/anonymous/i.test(m)) return L.anoniemUit;
+    return tx(L.mislukt, { e: m });
+  }
+
+  zetTitel(L.uitgenodigd);
+  var code = (new URLSearchParams(location.search).get("code") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8);
+  if (!code) { toon([el("p", { class: "fout midden", text: L.geenCode })]); return; }
+
+  var iOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  var appLink = "capsuleapp://meedoen?code=" + encodeURIComponent(code);
+  var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "snapsule-web" } });
+  var gebruiker = null, cid = null, capsule = null, rol = null;
+
+  // ───── Stap 1: kiezen tussen app en browser ─────
+  function start() {
+    sb.auth.getSession().then(function (r) {
+      if (r.data.session) { gebruiker = r.data.session.user; return naProfiel(); }
+      toon([
+        el("p", { class: "klein midden", text: L.uitleg }),
+        el("div", { class: "code", "aria-label": "Code", text: code }),
+        iOS ? el("a", { class: "knop vol", href: appLink, text: L.openApp }) : null,
+        el("button", { class: "knop " + (iOS ? "rand" : "vol"), text: L.viaWeb, onclick: viaWeb }),
+        el("p", { class: "klein midden", text: L.viaWebUitleg })
+      ]);
+      if (iOS) setTimeout(function () { location.href = appLink; }, 400);
+    });
+  }
+
+  function viaWeb() {
+    laag(true, L.laden, "");
+    sb.auth.signInAnonymously().then(function (r) {
+      laag(false);
+      if (r.error) { toon([el("p", { class: "fout", text: vertaalFout(r.error.message) })]); return; }
+      gebruiker = r.data.user;
+      naProfiel();
+    });
+  }
+
+  // ───── Stap 2: naam en akkoord ─────
+  function naProfiel() {
+    sb.from("profiles").select("name, terms_version").eq("id", gebruiker.id).single().then(function (r) {
+      var p = r.data || {};
+      if (p.name && p.terms_version === VOORWAARDEN_VERSIE) return meedoen();
+      var naam = el("input", { class: "veld", placeholder: L.naam, maxlength: "40", autocomplete: "given-name", value: p.name || "" });
+      var vink = el("input", { type: "checkbox", id: "akk" });
+      var fout = el("p", { class: "fout" });
+      var knop = el("button", { class: "knop vol", text: L.verder, onclick: function () {
+        fout.textContent = "";
+        if (!naam.value.trim()) { fout.textContent = L.vulNaam; return; }
+        if (!vink.checked) { fout.textContent = L.vinkAan; return; }
+        knop.disabled = true;
+        sb.rpc("zet_naam", { naam: naam.value.trim() })
+          .then(function (a) { if (a.error) throw a.error; return sb.rpc("accept_terms", { versie: VOORWAARDEN_VERSIE }); })
+          .then(function (b) { if (b.error) throw b.error; meedoen(); })
+          .catch(function (e) { knop.disabled = false; fout.textContent = vertaalFout(e.message); });
+      } });
+      toon([el("div", { class: "blok" }, [
+        el("h2", { text: L.naamVraag }), el("p", { class: "klein", text: L.naamUitleg }), naam,
+        el("label", { class: "vink", for: "akk" }, [vink, el("span", { html: tx(L.akkoord, { v: "voorwaarden" + achter + ".html", p: "privacy" + achter + ".html" }) })]),
+        fout, knop
+      ])]);
+    });
+  }
+
+  // ───── Stap 3: meedoen met de code ─────
+  function meedoen() {
+    toon([el("p", { class: "klein midden", text: L.laden })]);
+    sb.rpc("join_capsule", { code: code }).then(function (r) {
+      if (r.error || !r.data) { toon([el("p", { class: "fout", text: r.error ? vertaalFout(r.error.message) : L.codeFout })]); return; }
+      cid = r.data;
+      return Promise.all([
+        sb.from("capsules").select("id, name, sealed_at, opens_at, ends_at, gratis").eq("id", cid).single(),
+        sb.from("capsule_members").select("role").eq("capsule_id", cid).eq("user_id", gebruiker.id).single()
+      ]).then(function (res) {
+        capsule = res[0].data; rol = res[1].data && res[1].data.role;
+        if (!capsule) { toon([el("p", { class: "fout", text: L.codeFout })]); return; }
+        zetTitel(capsule.name);
+        toonEvenement();
+      });
+    });
+  }
+
+  function telEigen() {
+    return sb.rpc("memory_counts").then(function (r) {
+      var rij = (r.data || []).filter(function (x) { return x.capsule_id === cid; })[0];
+      return rij ? Number(rij.mine) : 0;
+    });
+  }
+
+  function agendaLink() {
+    var d = new Date(capsule.opens_at);
+    function f(x) { return x.toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z"); }
+    var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Snapsule//NL", "BEGIN:VEVENT", "UID:" + cid + "@snapsule",
+      "DTSTAMP:" + f(new Date()), "DTSTART:" + f(d), "DTEND:" + f(new Date(d.getTime() + 3600000)),
+      "SUMMARY:Snapsule: " + capsule.name.replace(/[\r\n,;]/g, " "), "DESCRIPTION:" + location.href.replace(/[\r\n,;]/g, " "),
+      "BEGIN:VALARM", "TRIGGER:PT0M", "ACTION:DISPLAY", "DESCRIPTION:Snapsule", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    return el("a", { class: "knop rand", download: "snapsule.ics", href: "data:text/calendar;charset=utf-8," + encodeURIComponent(ics), text: "📅 " + L.agenda });
+  }
+
+  // ───── Stap 4: het evenement ─────
+  function toonEvenement() {
+    var nu = Date.now();
+    var begint = new Date(capsule.sealed_at).getTime(), opent = new Date(capsule.opens_at).getTime();
+    if (opent <= nu) return toonOpen();
+    if (begint > nu) { toon([el("p", { class: "klein midden", text: tx(L.nogNiet, { d: datum(capsule.sealed_at) }) }), agendaLink(), el("p", { class: "klein", text: L.bewaarLink })]); return; }
+    telEigen().then(function (n) {
+      var kop = el("div", { class: "blok" }, [
+        el("p", { style: "margin:0;font-weight:700", text: "🔒 " + tx(L.verzegeld, { d: datum(capsule.opens_at) }) }),
+        el("p", { class: "klein", text: tx(L.jijHebt, { n: n }) })
+      ]);
+      if (rol !== "deelnemer") { toon([kop, el("p", { class: "klein", text: L.kijker }), agendaLink(), el("p", { class: "klein", text: L.bewaarLink })]); return; }
+      toon([kop, toevoegBlok(), agendaLink(), el("p", { class: "klein", text: L.bewaarLink })]);
+    });
+  }
+
+  function toevoegBlok() {
+    var soort = "foto";
+    var invoer = el("input", { type: "file", accept: "image/*", multiple: "multiple", class: "verborgen" });
+    var tekst = el("textarea", { class: "veld", maxlength: "500" });
+    var wie = el("input", { class: "veld", placeholder: L.wieZei, maxlength: "60" });
+    var fout = el("p", { class: "fout" });
+    var knopFoto = el("button", { class: "knop vol", text: "📷 " + L.kiesFotos, onclick: function () { invoer.click(); } });
+    var knopTekst = el("button", { class: "knop vol", text: "🔒 " + L.verzegel, onclick: verzegelTekst });
+    var tabs = ["foto", "quote", "bericht"].map(function (s) {
+      return el("button", { class: "tab" + (s === soort ? " aan" : ""), text: s === "foto" ? L.fotos : L[s], onclick: function () { soort = s; ververs(); } });
+    });
+    var blok = el("div", { class: "blok" }, [el("div", { class: "rij" }, tabs), knopFoto, invoer, tekst, wie, knopTekst, fout]);
+    function ververs() {
+      tabs.forEach(function (t, i) { t.classList.toggle("aan", ["foto", "quote", "bericht"][i] === soort); });
+      knopFoto.classList.toggle("verborgen", soort !== "foto");
+      tekst.classList.toggle("verborgen", soort === "foto");
+      wie.classList.toggle("verborgen", soort !== "quote");
+      knopTekst.classList.toggle("verborgen", soort === "foto");
+      tekst.placeholder = soort === "quote" ? L.quoteTekst : L.berichtTekst;
+      fout.textContent = "";
+    }
+    ververs();
+    invoer.addEventListener("change", function () {
+      var bestanden = Array.prototype.slice.call(invoer.files || []);
+      invoer.value = "";
+      if (bestanden.length) uploadFotos(bestanden, fout);
+    });
+    function verzegelTekst() {
+      if (!tekst.value.trim()) return;
+      knopTekst.disabled = true;
+      sb.from("memories").insert({ capsule_id: cid, user_id: gebruiker.id, type: soort, text: tekst.value.trim(), author: soort === "quote" ? (wie.value.trim() || null) : null })
+        .then(function (r) {
+          knopTekst.disabled = false;
+          if (r.error) { fout.textContent = vertaalFout(r.error.message); return; }
+          tekst.value = ""; wie.value = ""; geluktEnVerder();
+        });
+    }
+    return blok;
+  }
+
+  function verklein(bestand, maxZijde, kwaliteit) {
+    return createImageBitmap(bestand, { imageOrientation: "from-image" }).then(function (b) {
+      var s = Math.min(1, maxZijde / Math.max(b.width, b.height));
+      var c = document.createElement("canvas");
+      c.width = Math.round(b.width * s); c.height = Math.round(b.height * s);
+      c.getContext("2d").drawImage(b, 0, 0, c.width, c.height);
+      return new Promise(function (ok) { c.toBlob(ok, "image/jpeg", kwaliteit); });
+    });
+  }
+
+  function uploadFotos(bestanden, fout) {
+    // Oudste foto eerst, zodat ze in de goede volgorde in het evenement komen
+    bestanden.sort(function (a, b) { return a.lastModified - b.lastModified; });
+    laag(true, L.geduldTitel, L.geduldTekst);
+    var i = 0;
+    function volgende() {
+      if (i >= bestanden.length) { laag(false); geluktEnVerder(); return; }
+      var f = bestanden[i];
+      document.getElementById("laagTitel").textContent = tx(L.fotoVan, { i: i + 1, n: bestanden.length });
+      var pad = cid + "/" + gebruiker.id + "/" + Date.now() + "-" + i + ".jpg";
+      Promise.all([verklein(f, 1600, 0.7), verklein(f, 600, 0.6)])
+        .then(function (b) {
+          return sb.storage.from(BUCKET).upload(pad, b[0], { contentType: "image/jpeg" }).then(function (r) {
+            if (r.error) throw r.error;
+            return sb.storage.from(BUCKET).upload(pad.replace(/\.jpg$/, "_klein.jpg"), b[1], { contentType: "image/jpeg" });
+          });
+        })
+        .then(function () {
+          return sb.from("memories").insert({ capsule_id: cid, user_id: gebruiker.id, type: "foto", text: "", photo_path: pad, taken_at: new Date(f.lastModified || Date.now()).toISOString() });
+        })
+        .then(function (r) {
+          if (r && r.error) { sb.storage.from(BUCKET).remove([pad, pad.replace(/\.jpg$/, "_klein.jpg")]); throw r.error; }
+          i++; volgende();
+        })
+        .catch(function (e) { laag(false); fout.textContent = vertaalFout(e.message || e); toonEvenementNaFout(); });
+    }
+    volgende();
+  }
+  function toonEvenementNaFout() { /* de foutmelding blijft staan; al geüploade foto's tellen gewoon mee */ }
+
+  function geluktEnVerder() {
+    laag(true, L.gelukt, "");
+    setTimeout(function () { laag(false); toonEvenement(); }, 1200);
+  }
+
+  // ───── Stap 5: het geopende evenement ─────
+  function toonOpen() {
+    toon([el("p", { class: "klein midden", text: L.laden })]);
+    Promise.all([
+      sb.from("memories").select("id, type, text, author, photo_path, user_id, taken_at, created_at").eq("capsule_id", cid),
+      sb.from("capsule_members").select("user_id").eq("capsule_id", cid).then(function (r) {
+        var ids = (r.data || []).map(function (m) { return m.user_id; });
+        return ids.length ? sb.from("profiles").select("id, name").in("id", ids) : { data: [] };
+      })
+    ]).then(function (res) {
+      var mem = (res[0].data || []).sort(function (a, b) { return new Date(a.taken_at || a.created_at) - new Date(b.taken_at || b.created_at); });
+      var namen = {}; (res[1].data || []).forEach(function (p) { namen[p.id] = p.name || "?"; });
+      var weg = new Date(capsule.opens_at); weg.setFullYear(weg.getFullYear() + 3);
+      var kop = [el("h2", { class: "midden", text: "🎉 " + L.open }), el("p", { class: "klein midden", text: tx(L.bewaren, { d: datum(weg.toISOString()) }) })];
+      if (!mem.length) { toon(kop.concat([el("p", { class: "klein midden", text: L.leeg })])); return; }
+      var paden = [];
+      mem.forEach(function (m) { if (m.photo_path) { paden.push(m.photo_path); if (m.type === "foto") paden.push(m.photo_path.replace(/\.jpg$/, "_klein.jpg")); } });
+      sb.storage.from(BUCKET).createSignedUrls(paden, 3600).then(function (r) {
+        var url = {}; (r.data || []).forEach(function (x) { if (x.signedUrl) url[x.path] = x.signedUrl; });
+        var raster = el("div", { class: "raster" });
+        var teksten = [];
+        mem.forEach(function (m) {
+          var wie = tx(L.van, { n: namen[m.user_id] || "?" });
+          if (m.type === "foto" && m.photo_path) {
+            var groot = url[m.photo_path], klein = url[m.photo_path.replace(/\.jpg$/, "_klein.jpg")] || groot;
+            var img = el("img", { src: klein, alt: m.text || "", loading: "lazy", onclick: function () { toonGroot(groot); } });
+            raster.appendChild(el("figure", {}, [img, el("figcaption", { text: (m.text ? m.text + " · " : "") + wie })]));
+          } else if (m.type === "video" && m.photo_path) {
+            raster.appendChild(el("figure", {}, [el("video", { src: url[m.photo_path], controls: "controls", playsinline: "playsinline", preload: "metadata" }), el("figcaption", { text: wie })]));
+          } else {
+            teksten.push(el("div", { class: "tekstkaart" }, [
+              el("p", { text: (m.type === "quote" ? "“" + m.text + "”" : m.text) }),
+              el("p", { class: "klein", text: (m.author ? m.author + " · " : "") + wie })
+            ]));
+          }
+        });
+        toon(kop.concat([raster]).concat(teksten));
+      });
+    });
+  }
+
+  function toonGroot(src) {
+    var g = document.getElementById("groot");
+    document.getElementById("grootBeeld").src = src;
+    var a = document.getElementById("grootOpslaan"); a.href = src; a.textContent = "↓ " + L.opslaan;
+    document.getElementById("grootSluit").textContent = L.sluiten;
+    g.classList.add("aan");
+  }
+  document.getElementById("groot").addEventListener("click", function (e) { if (e.target.id !== "grootOpslaan") this.classList.remove("aan"); });
+
+  start();
 })();
 </script>
 </body>
