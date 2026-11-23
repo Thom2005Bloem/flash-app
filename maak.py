@@ -7,7 +7,7 @@ import os, re
 
 EMAIL = "flashapp.support05@gmail.com"
 SITE = "https://thom2005bloem.github.io/flash-app"
-TALEN = ["nl", "en", "fr", "es", "zh"]
+TALEN = ["nl", "en"]  # fr/es/zh zijn eruit gehaald (nov 2026); de teksten staan hieronder nog voor later
 HTML_LANG = {"nl": "nl", "en": "en", "fr": "fr", "es": "es", "zh": "zh-Hans"}
 TAALNAAM = {"nl": "Nederlands", "en": "English", "fr": "Français", "es": "Español", "zh": "中文"}
 KORT = {"nl": "NL", "en": "EN", "fr": "FR", "es": "ES", "zh": "中文"}
@@ -106,7 +106,7 @@ def foto(img, tekst, van, alt, taal="nl"):
     return f'<figure class="polaroid"><img src="images/{img}.{ext}" alt="{alt}" loading="lazy"><figcaption>{tekst}<span>{UI[taal]["van"].format(van)}</span></figcaption></figure>'
 
 
-P = {t: {} for t in TALEN}  # P[taal][bestand] = (titel, beschrijving, inhoud)
+P = {t: {} for t in ["nl", "en", "fr", "es", "zh"]}  # P[taal][bestand] = (titel, beschrijving, inhoud)
 
 # ───────────────────────────── Zo werkt het (index) ─────────────────────────────
 
