@@ -2,10 +2,10 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Doe mee met Snapsule</title>
+<title>Doe mee met Mementos</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Je bent uitgenodigd voor een evenement in Snapsule, de gedeelde wegwerpcamera.">
-<meta property="og:title" content="Je bent uitgenodigd voor een evenement in Snapsule 📸">
+<meta name="description" content="Je bent uitgenodigd voor een evenement in Mementos, de gedeelde wegwerpcamera.">
+<meta property="og:title" content="Je bent uitgenodigd voor een evenement in Mementos 📸">
 <meta property="og:description" content="Tik om mee te doen, met de app of gewoon in je browser. Iedereen fotografeert, pas later zie je alles.">
 <meta property="og:image" content="https://thom2005bloem.github.io/flash-app/images/kampvuur_maken.jpg">
 <link rel="stylesheet" href="style.css">
@@ -73,8 +73,8 @@
   var T = {
     nl: {
       uitgenodigd: "Je bent uitgenodigd!",
-      uitleg: "Doe mee met een evenement in Snapsule, de gedeelde wegwerpcamera.",
-      openApp: "Open in de Snapsule-app",
+      uitleg: "Doe mee met een evenement in Mementos, de gedeelde wegwerpcamera.",
+      openApp: "Open in de Mementos-app",
       viaWeb: "Doe mee in je browser",
       viaWebUitleg: "Geen iPhone of geen app? Doe gewoon mee in je browser, ook op Android.",
       geenCode: "Deze link mist een code. Vraag om een nieuwe uitnodiging.",
@@ -97,7 +97,7 @@
       berichtTekst: "Een bericht voor later…",
       verzegel: "Verzegelen",
       geduldTitel: "Even geduld…",
-      geduldTekst: "Snapsule zet je foto's op volgorde van tijd en voegt ze toe aan het evenement. Bij veel foto's kan dit even duren.",
+      geduldTekst: "Mementos zet je foto's op volgorde van tijd en voegt ze toe aan het evenement. Bij veel foto's kan dit even duren.",
       fotoVan: "Foto {i} van {n}",
       gelukt: "Verzegeld! 📸",
       agenda: "Zet de openingsdag in je agenda",
@@ -113,13 +113,13 @@
       max30: "Je kunt maximaal 30 foto's per persoon in dit evenement zetten.",
       max10: "Dit is een gratis evenement: iedereen kan maximaal 10 foto's en video's toevoegen.",
       nietNu: "Toevoegen kan alleen tussen de start en het openen van het evenement.",
-      anoniemUit: "Meedoen via de browser is nog niet beschikbaar. Gebruik de Snapsule-app of probeer het later opnieuw.",
+      anoniemUit: "Meedoen via de browser is nog niet beschikbaar. Gebruik de Mementos-app of probeer het later opnieuw.",
       privacy: "Privacy", voorwaarden: "Voorwaarden"
     },
     en: {
       uitgenodigd: "You're invited!",
-      uitleg: "Join an event in Snapsule, the shared disposable camera.",
-      openApp: "Open in the Snapsule app",
+      uitleg: "Join an event in Mementos, the shared disposable camera.",
+      openApp: "Open in the Mementos app",
       viaWeb: "Join in your browser",
       viaWebUitleg: "No iPhone or no app? Just join in your browser, on Android too.",
       geenCode: "This link is missing a code. Ask for a new invite.",
@@ -142,7 +142,7 @@
       berichtTekst: "A message for later…",
       verzegel: "Seal",
       geduldTitel: "One moment…",
-      geduldTekst: "Snapsule is putting your photos in the order they were taken and adding them to the event. With lots of photos this can take a moment.",
+      geduldTekst: "Mementos is putting your photos in the order they were taken and adding them to the event. With lots of photos this can take a moment.",
       fotoVan: "Photo {i} of {n}",
       gelukt: "Sealed! 📸",
       agenda: "Add the opening day to your calendar",
@@ -158,7 +158,7 @@
       max30: "You can add up to 30 photos per person to this event.",
       max10: "This is a free event: everyone can add up to 10 photos and videos.",
       nietNu: "You can only add things between the start and the opening of the event.",
-      anoniemUit: "Joining in the browser isn't available yet. Use the Snapsule app or try again later.",
+      anoniemUit: "Joining in the browser isn't available yet. Use the Mementos app or try again later.",
       privacy: "Privacy", voorwaarden: "Terms"
     }
   };
@@ -168,7 +168,7 @@
   var achter = taal === "nl" ? "" : "-" + taal;
   var LOCALE = { nl: "nl-NL", en: "en-GB" }[taal];
   document.documentElement.lang = taal;
-  document.title = L.uitgenodigd + " – Snapsule";
+  document.title = L.uitgenodigd + " – Mementos";
   function tx(s, w) { return s.replace(/\{(\w+)\}/g, function (_, k) { return w && w[k] != null ? w[k] : ""; }); }
   function datum(iso) { return new Date(iso).toLocaleString(LOCALE, { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }); }
   function el(tag, attrs, kids) {
@@ -283,11 +283,11 @@
   function agendaLink() {
     var d = new Date(capsule.opens_at);
     function f(x) { return x.toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z"); }
-    var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Snapsule//NL", "BEGIN:VEVENT", "UID:" + cid + "@snapsule",
+    var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Mementos//NL", "BEGIN:VEVENT", "UID:" + cid + "@mementos",
       "DTSTAMP:" + f(new Date()), "DTSTART:" + f(d), "DTEND:" + f(new Date(d.getTime() + 3600000)),
-      "SUMMARY:Snapsule: " + capsule.name.replace(/[\r\n,;]/g, " "), "DESCRIPTION:" + location.href.replace(/[\r\n,;]/g, " "),
-      "BEGIN:VALARM", "TRIGGER:PT0M", "ACTION:DISPLAY", "DESCRIPTION:Snapsule", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
-    return el("a", { class: "knop rand", download: "snapsule.ics", href: "data:text/calendar;charset=utf-8," + encodeURIComponent(ics), text: "📅 " + L.agenda });
+      "SUMMARY:Mementos: " + capsule.name.replace(/[\r\n,;]/g, " "), "DESCRIPTION:" + location.href.replace(/[\r\n,;]/g, " "),
+      "BEGIN:VALARM", "TRIGGER:PT0M", "ACTION:DISPLAY", "DESCRIPTION:Mementos", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    return el("a", { class: "knop rand", download: "mementos.ics", href: "data:text/calendar;charset=utf-8," + encodeURIComponent(ics), text: "📅 " + L.agenda });
   }
 
   // ───── Stap 4: het evenement ─────
