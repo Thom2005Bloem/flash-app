@@ -112,7 +112,8 @@
       vol: "Dit evenement zit vol.",
       max30: "Je kunt maximaal 30 foto's per persoon in dit evenement zetten.",
       max10: "Dit is een gratis evenement: iedereen kan maximaal 10 foto's en video's toevoegen.",
-      nietNu: "Toevoegen kan alleen tussen de start en het openen van het evenement.",
+      nietNu: "Toevoegen kan alleen tijdens het evenement, van de start tot het einde.",
+      afgelopen: "Het evenement is afgelopen en het rolletje is dicht: er kan niets meer bij. Alles wordt zichtbaar op {d}.",
       anoniemUit: "Meedoen via de browser is nog niet beschikbaar. Gebruik de Mementos-app of probeer het later opnieuw.",
       privacy: "Privacy", voorwaarden: "Voorwaarden"
     },
@@ -157,7 +158,8 @@
       vol: "This event is full.",
       max30: "You can add up to 30 photos per person to this event.",
       max10: "This is a free event: everyone can add up to 10 photos and videos.",
-      nietNu: "You can only add things between the start and the opening of the event.",
+      nietNu: "You can only add things during the event, from the start until the end.",
+      afgelopen: "The event has ended and the roll is closed: nothing more can be added. Everything becomes visible on {d}.",
       anoniemUit: "Joining in the browser isn't available yet. Use the Mementos app or try again later.",
       privacy: "Privacy", voorwaarden: "Terms"
     }
@@ -294,6 +296,7 @@
   function toonEvenement() {
     var nu = Date.now();
     var begint = new Date(capsule.sealed_at).getTime(), opent = new Date(capsule.opens_at).getTime();
+    var einde = new Date(capsule.ends_at || capsule.opens_at).getTime();
     if (opent <= nu) return toonOpen();
     if (begint > nu) { toon([el("p", { class: "klein midden", text: tx(L.nogNiet, { d: datum(capsule.sealed_at) }) }), agendaLink(), el("p", { class: "klein", text: L.bewaarLink })]); return; }
     telEigen().then(function (n) {
@@ -301,6 +304,7 @@
         el("p", { style: "margin:0;font-weight:700", text: "🔒 " + tx(L.verzegeld, { d: datum(capsule.opens_at) }) }),
         el("p", { class: "klein", text: tx(L.jijHebt, { n: n }) })
       ]);
+      if (einde <= nu) { toon([kop, el("p", { class: "klein", text: tx(L.afgelopen, { d: datum(capsule.opens_at) }) }), agendaLink(), el("p", { class: "klein", text: L.bewaarLink })]); return; }
       if (rol !== "deelnemer") { toon([kop, el("p", { class: "klein", text: L.kijker }), agendaLink(), el("p", { class: "klein", text: L.bewaarLink })]); return; }
       toon([kop, toevoegBlok(), agendaLink(), el("p", { class: "klein", text: L.bewaarLink })]);
     });
