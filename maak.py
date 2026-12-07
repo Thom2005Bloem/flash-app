@@ -110,13 +110,13 @@ P = {t: {} for t in ["nl", "en", "fr", "es", "zh"]}  # P[taal][bestand] = (titel
 
 # ───────────────────────────── Zo werkt het (index) ─────────────────────────────
 
-P["nl"]["index.html"] = ("Mementos app – de gedeelde wegwerpcamera voor je evenementen",
+P["nl"]["index.html"] = ("Mementos app – de gedeelde wegwerpcamera voor je rolletjes",
 "Mementos is een iPhone-app: een gedeelde wegwerpcamera voor je verjaardag, reis of feest. Iedereen voegt foto's, quotes en berichten toe en alles blijft verzegeld tot de openingsdag.", f'''
 <div class="wrap held">
   <div>
     <span class="status">Nu in testfase met vrienden en familie</span>
     <h1>Iedereen fotografeert. Pas later zie je alles.</h1>
-    <p class="inleiding">Mementos is een gedeelde wegwerpcamera voor je verjaardag, reis of feest. Iedereen voegt foto's, quotes en berichten toe, en alles blijft verzegeld tot de dag dat het evenement opengaat.</p>
+    <p class="inleiding">Mementos is een gedeelde wegwerpcamera voor je verjaardag, reis of feest. Iedereen voegt foto's, quotes en berichten toe, en alles blijft verzegeld tot de dag dat het rolletje opengaat.</p>
     <div class="knoppen"><a class="knop vol" href="voorbeeld.html">Bekijk een voorbeeld</a><a class="knop rand" href="#zo-werkt-het">Zo werkt het</a></div>
   </div>
   <div class="stapel" aria-hidden="true">
@@ -129,7 +129,7 @@ P["nl"]["index.html"] = ("Mementos app – de gedeelde wegwerpcamera voor je eve
 <section id="zo-werkt-het"><div class="wrap">
   <h2>Zo werkt het</h2>
   <ol class="stappen">
-    <li><h3>Maak een evenement</h3><p>Geef het een naam en kies de dag waarop het opengaat: morgen, over een maand of over een jaar.</p></li>
+    <li><h3>Maak een rolletje</h3><p>Geef het een naam en kies de dag waarop het opengaat: morgen, over een maand of over een jaar.</p></li>
     <li><h3>Nodig je vrienden uit</h3><p>Deel een code. Deelnemers voegen foto's, quotes en berichten toe; kijkers zien alleen het eindresultaat.</p></li>
     <li><h3>Open het samen</h3><p>Op de openingsdag krijgt iedereen een melding en zie je eindelijk alles wat de anderen hebben vastgelegd.</p></li>
   </ol>
@@ -139,20 +139,20 @@ P["nl"]["index.html"] = ("Mementos app – de gedeelde wegwerpcamera voor je eve
   <h2>Waarom Mementos anders is</h2>
   <div class="kenmerken">
     <div><h3>Verzegeld tot de openingsdag</h3><p>Je ziet alleen wat je zelf toevoegt. De rest blijft een verrassing, net als bij een rolletje dat nog ontwikkeld moet worden.</p></div>
-    <div><h3>Alleen jouw groep</h3><p>Een evenement heeft maximaal 20 personen (groot: 50). Niemand anders kan het vinden of bekijken.</p></div>
+    <div><h3>Alleen jouw groep</h3><p>Een rolletje heeft maximaal 20 personen (groot: 50). Niemand anders kan het vinden of bekijken.</p></div>
     <div><h3>Meer dan foto's</h3><p>Leg ook vast wat er gezegd werd, of schrijf een bericht aan jullie toekomstige zelf.</p></div>
-    <div><h3>Meteen in je galerij</h3><p>Als het evenement opengaat, zet Mementos alle foto's in een album op je telefoon.</p></div>
+    <div><h3>Meteen in je galerij</h3><p>Als het rolletje opengaat, zet Mementos alle foto's in een album op je telefoon.</p></div>
   </div>
 </div></section>
 ''')
 
-P["en"]["index.html"] = ("Mementos app – the shared disposable camera for your events",
+P["en"]["index.html"] = ("Mementos app – the shared disposable camera for your rolls",
 "Mementos is an iPhone app: a shared disposable camera for your birthday, trip or party. Everyone adds photos, quotes and messages, and everything stays sealed until the opening day.", f'''
 <div class="wrap held">
   <div>
     <span class="status">Now in testing with friends and family</span>
     <h1>Everyone takes photos. You see them all later.</h1>
-    <p class="inleiding">Mementos is a shared disposable camera for your birthday, trip or party. Everyone adds photos, quotes and messages, and everything stays sealed until the day the event opens.</p>
+    <p class="inleiding">Mementos is a shared disposable camera for your birthday, trip or party. Everyone adds photos, quotes and messages, and everything stays sealed until the day the roll opens.</p>
     <div class="knoppen"><a class="knop vol" href="voorbeeld-en.html">See an example</a><a class="knop rand" href="#zo-werkt-het">How it works</a></div>
   </div>
   <div class="stapel" aria-hidden="true">
@@ -165,7 +165,7 @@ P["en"]["index.html"] = ("Mementos app – the shared disposable camera for your
 <section id="zo-werkt-het"><div class="wrap">
   <h2>How it works</h2>
   <ol class="stappen">
-    <li><h3>Create an event</h3><p>Give it a name and choose the day it opens: tomorrow, in a month or in a year.</p></li>
+    <li><h3>Create a roll</h3><p>Give it a name and choose the day it opens: tomorrow, in a month or in a year.</p></li>
     <li><h3>Invite your friends</h3><p>Share a code. Participants add photos, quotes and messages; viewers only see the end result.</p></li>
     <li><h3>Open it together</h3><p>On the opening day everyone gets a notification and you finally see everything the others captured.</p></li>
   </ol>
@@ -175,9 +175,9 @@ P["en"]["index.html"] = ("Mementos app – the shared disposable camera for your
   <h2>Why Mementos is different</h2>
   <div class="kenmerken">
     <div><h3>Sealed until the opening day</h3><p>You only see what you add yourself. The rest stays a surprise, just like a roll of film that still has to be developed.</p></div>
-    <div><h3>Only your group</h3><p>An event has at most 20 people (large: 50). Nobody else can find or view it.</p></div>
+    <div><h3>Only your group</h3><p>A roll has at most 20 people (large: 50). Nobody else can find or view it.</p></div>
     <div><h3>More than photos</h3><p>Also capture what was said, or write a message to your future selves.</p></div>
-    <div><h3>Straight to your photo library</h3><p>When the event opens, Mementos puts all the photos in an album on your phone.</p></div>
+    <div><h3>Straight to your photo library</h3><p>When the roll opens, Mementos puts all the photos in an album on your phone.</p></div>
   </div>
 </div></section>
 ''')
@@ -220,9 +220,9 @@ P["zh"]["index.html"] = ("Mementos 应用 – 为你的活动准备的共享一�
 
 # ───────────────────────────── Voorbeeld ─────────────────────────────
 
-P["nl"]["voorbeeld.html"] = ("Voorbeeld – Mementos", "Zo ziet een geopend evenement in Mementos eruit.", f'''
+P["nl"]["voorbeeld.html"] = ("Voorbeeld – Mementos", "Zo ziet een geopend rolletje in Mementos eruit.", f'''
 <section><div class="wrap">
-  <h1>Zo ziet een geopend evenement eruit</h1>
+  <h1>Zo ziet een geopend rolletje eruit</h1>
   <p class="inleiding">Dit is een voorbeeld met verzonnen namen. Zo ziet een weekend met vrienden eruit, op de dag dat het opengaat.</p>
 </div></section>
 
@@ -235,7 +235,7 @@ P["nl"]["voorbeeld.html"] = ("Voorbeeld – Mementos", "Zo ziet een geopend even
 </div></section>
 
 <section><div class="wrap">
-  <div class="evenement-kop"><div><span class="label">Geopend op 14 juni 2026</span><h2 style="margin:0">Weekend Ardennen</h2></div><p class="waarschuwing" style="margin:0">41 herinneringen van 9 vrienden</p></div>
+  <div class="rolletje-kop"><div><span class="label">Geopend op 14 juni 2026</span><h2 style="margin:0">Weekend Ardennen</h2></div><p class="waarschuwing" style="margin:0">41 herinneringen van 9 vrienden</p></div>
   <div class="muur">
     {foto("bergen","Uitzicht op dag één","Sam","Beboste heuvels in de Ardennen")}
     <div class="quote"><blockquote>Ik weet zeker dat dit pad een kortere weg is.</blockquote><p>Lars, twee uur voordat we verdwaalden</p></div>
@@ -251,7 +251,7 @@ P["nl"]["voorbeeld.html"] = ("Voorbeeld – Mementos", "Zo ziet een geopend even
 </div></section>
 
 <section><div class="wrap">
-  <div class="evenement-kop"><div><span class="label">Geopend op 1 april 2026</span><h2 style="margin:0">Skivakantie 2026</h2></div><p class="waarschuwing" style="margin:0">58 herinneringen van 7 vrienden</p></div>
+  <div class="rolletje-kop"><div><span class="label">Geopend op 1 april 2026</span><h2 style="margin:0">Skivakantie 2026</h2></div><p class="waarschuwing" style="margin:0">58 herinneringen van 7 vrienden</p></div>
   <div class="muur">
     {foto("skivakantie-2026-1","Klaar voor de eerste afdaling","Lars","Skiër op de piste met bergen op de achtergrond")}
     <div class="quote"><blockquote>Rode piste? Dat is toch gewoon een blauwe met een andere kleur.</blockquote><p>Sam, vlak voor zijn eerste val</p></div>
@@ -263,7 +263,7 @@ P["nl"]["voorbeeld.html"] = ("Voorbeeld – Mementos", "Zo ziet een geopend even
 </div></section>
 
 <section><div class="wrap">
-  <div class="evenement-kop"><div><span class="label">Geopend op 1 januari 2026</span><h2 style="margin:0">Vakantie Indonesië 2025</h2></div><p class="waarschuwing" style="margin:0">73 herinneringen van 12 reisgenoten</p></div>
+  <div class="rolletje-kop"><div><span class="label">Geopend op 1 januari 2026</span><h2 style="margin:0">Vakantie Indonesië 2025</h2></div><p class="waarschuwing" style="margin:0">73 herinneringen van 12 reisgenoten</p></div>
   <div class="muur">
     {foto("vakantie-indonesie-2025-1","Rijstvelden bij het dorp","Mila","Rijstvelden voor een dorp met palmbomen")}
     {foto("vakantie-indonesie-2025-3","Uitzicht op de Bromo-vlakte","Lars","Vulkaan en vlakte achter tropische bomen")}
@@ -277,9 +277,9 @@ P["nl"]["voorbeeld.html"] = ("Voorbeeld – Mementos", "Zo ziet een geopend even
 </div></section>
 ''')
 
-P["en"]["voorbeeld.html"] = ("Example – Mementos", "This is what an opened event in Mementos looks like.", f'''
+P["en"]["voorbeeld.html"] = ("Example – Mementos", "This is what an opened roll in Mementos looks like.", f'''
 <section><div class="wrap">
-  <h1>This is what an opened event looks like</h1>
+  <h1>This is what an opened roll looks like</h1>
   <p class="inleiding">This is an example with made-up names: a weekend with friends, on the day it opens.</p>
 </div></section>
 
@@ -292,7 +292,7 @@ P["en"]["voorbeeld.html"] = ("Example – Mementos", "This is what an opened eve
 </div></section>
 
 <section><div class="wrap">
-  <div class="evenement-kop"><div><span class="label">Opened on 14 June 2026</span><h2 style="margin:0">Weekend in the Ardennes</h2></div><p class="waarschuwing" style="margin:0">41 memories from 9 friends</p></div>
+  <div class="rolletje-kop"><div><span class="label">Opened on 14 June 2026</span><h2 style="margin:0">Weekend in the Ardennes</h2></div><p class="waarschuwing" style="margin:0">41 memories from 9 friends</p></div>
   <div class="muur">
     {foto("bergen","The view on day one","Sam","Wooded hills in the Ardennes","en")}
     <div class="quote"><blockquote>I'm sure this path is a shortcut.</blockquote><p>Lars, two hours before we got lost</p></div>
@@ -308,7 +308,7 @@ P["en"]["voorbeeld.html"] = ("Example – Mementos", "This is what an opened eve
 </div></section>
 
 <section><div class="wrap">
-  <div class="evenement-kop"><div><span class="label">Opened on 1 April 2026</span><h2 style="margin:0">Ski trip 2026</h2></div><p class="waarschuwing" style="margin:0">58 memories from 7 friends</p></div>
+  <div class="rolletje-kop"><div><span class="label">Opened on 1 April 2026</span><h2 style="margin:0">Ski trip 2026</h2></div><p class="waarschuwing" style="margin:0">58 memories from 7 friends</p></div>
   <div class="muur">
     {foto("skivakantie-2026-1","Ready for the first run","Lars","Skier on the slope with mountains in the background","en")}
     <div class="quote"><blockquote>Red slope? That's just a blue one in a different colour.</blockquote><p>Sam, right before his first fall</p></div>
@@ -320,7 +320,7 @@ P["en"]["voorbeeld.html"] = ("Example – Mementos", "This is what an opened eve
 </div></section>
 
 <section><div class="wrap">
-  <div class="evenement-kop"><div><span class="label">Opened on 1 January 2026</span><h2 style="margin:0">Indonesia trip 2025</h2></div><p class="waarschuwing" style="margin:0">73 memories from 12 travel companions</p></div>
+  <div class="rolletje-kop"><div><span class="label">Opened on 1 January 2026</span><h2 style="margin:0">Indonesia trip 2025</h2></div><p class="waarschuwing" style="margin:0">73 memories from 12 travel companions</p></div>
   <div class="muur">
     {foto("vakantie-indonesie-2025-1","Rice fields by the village","Mila","Rice fields in front of a village with palm trees","en")}
     {foto("vakantie-indonesie-2025-3","View of the Bromo plain","Lars","Volcano and plain behind tropical trees","en")}
@@ -349,7 +349,7 @@ P["zh"]["voorbeeld.html"] = ("示例 – Mementos", "在 Mementos 中，一个�
 </div></section>
 
 <section><div class="wrap">
-  <div class="evenement-kop"><div><span class="label">开启于 2026 年 6 月 14 日</span><h2 style="margin:0">阿登周末</h2></div><p class="waarschuwing" style="margin:0">9 位朋友的 41 条回忆</p></div>
+  <div class="rolletje-kop"><div><span class="label">开启于 2026 年 6 月 14 日</span><h2 style="margin:0">阿登周末</h2></div><p class="waarschuwing" style="margin:0">9 位朋友的 41 条回忆</p></div>
   <div class="muur">
     {foto("bergen","第一天的风景","Sam","阿登地区林木茂密的山丘","zh")}
     <div class="quote"><blockquote>我敢肯定这条路是近路。</blockquote><p>Lars，在我们迷路前两小时</p></div>
@@ -365,7 +365,7 @@ P["zh"]["voorbeeld.html"] = ("示例 – Mementos", "在 Mementos 中，一个�
 </div></section>
 
 <section><div class="wrap">
-  <div class="evenement-kop"><div><span class="label">开启于 2026 年 4 月 1 日</span><h2 style="margin:0">2026 滑雪之旅</h2></div><p class="waarschuwing" style="margin:0">7 位朋友的 58 条回忆</p></div>
+  <div class="rolletje-kop"><div><span class="label">开启于 2026 年 4 月 1 日</span><h2 style="margin:0">2026 滑雪之旅</h2></div><p class="waarschuwing" style="margin:0">7 位朋友的 58 条回忆</p></div>
   <div class="muur">
     {foto("skivakantie-2026-1","准备好第一次滑降","Lars","雪道上的滑雪者，背景是群山","zh")}
     <div class="quote"><blockquote>红道？不就是换了个颜色的蓝道嘛。</blockquote><p>Sam，在他第一次摔倒之前</p></div>
@@ -377,7 +377,7 @@ P["zh"]["voorbeeld.html"] = ("示例 – Mementos", "在 Mementos 中，一个�
 </div></section>
 
 <section><div class="wrap">
-  <div class="evenement-kop"><div><span class="label">开启于 2026 年 1 月 1 日</span><h2 style="margin:0">2025 印度尼西亚之旅</h2></div><p class="waarschuwing" style="margin:0">12 位旅伴的 73 条回忆</p></div>
+  <div class="rolletje-kop"><div><span class="label">开启于 2026 年 1 月 1 日</span><h2 style="margin:0">2025 印度尼西亚之旅</h2></div><p class="waarschuwing" style="margin:0">12 位旅伴的 73 条回忆</p></div>
   <div class="muur">
     {foto("vakantie-indonesie-2025-1","村庄旁的稻田","Mila","棕榈树环绕的村庄前的稻田","zh")}
     {foto("vakantie-indonesie-2025-3","眺望布罗莫平原","Lars","热带树木后的火山和平原","zh")}
@@ -416,8 +416,8 @@ P["nl"]["visie.html"] = ("Visie – Mementos", "Waarom Mementos bestaat en waar 
 <section><div class="wrap">
   <h2>Waar Mementos nu staat</h2>
   <ol class="tijdlijn">
-    <li><strong>De app is gebouwd</strong><p>Evenementen, uitnodigingscodes, foto's, quotes, berichten en de openingsdag werken.</p></li>
-    <li class="nu"><strong>Nu: testen met vrienden en familie</strong><p>Een kleine groep gebruikt Mementos bij echte evenementen en geeft feedback.</p></li>
+    <li><strong>De app is gebouwd</strong><p>Rolletjes, uitnodigingscodes, foto's, quotes, berichten en de openingsdag werken.</p></li>
+    <li class="nu"><strong>Nu: testen met vrienden en familie</strong><p>Een kleine groep gebruikt Mementos bij echte rolletjes en geeft feedback.</p></li>
     <li><strong>Verbeteren op basis van feedback</strong><p>Wat testers missen of lastig vinden, wordt eerst opgelost.</p></li>
     <li><strong>Lancering in de App Store</strong><p>Daarna kan iedereen met een iPhone Mementos downloaden.</p></li>
   </ol>
@@ -447,8 +447,8 @@ P["en"]["visie.html"] = ("Vision – Mementos", "Why Mementos exists and where i
 <section><div class="wrap">
   <h2>Where Mementos is now</h2>
   <ol class="tijdlijn">
-    <li><strong>The app is built</strong><p>Events, invite codes, photos, quotes, messages and the opening day all work.</p></li>
-    <li class="nu"><strong>Now: testing with friends and family</strong><p>A small group uses Mementos at real events and gives feedback.</p></li>
+    <li><strong>The app is built</strong><p>Rolls, invite codes, photos, quotes, messages and the opening day all work.</p></li>
+    <li class="nu"><strong>Now: testing with friends and family</strong><p>A small group uses Mementos at real rolls and gives feedback.</p></li>
     <li><strong>Improving based on feedback</strong><p>Whatever testers miss or find difficult gets fixed first.</p></li>
     <li><strong>Launch in the App Store</strong><p>After that, anyone with an iPhone can download Mementos.</p></li>
   </ol>
@@ -539,14 +539,14 @@ P["nl"]["support.html"] = ("Support – Mementos", "Hulp en contact voor Memento
 <section><div class="wrap smal tekst">
   <h1>Support</h1>
   <p class="inleiding">Hulp nodig bij Mementos? Hier vind je de antwoorden op de meest gestelde vragen.</p>
-  <h2>Hoe doe ik mee met een evenement?</h2>
+  <h2>Hoe doe ik mee met een rolletje?</h2>
   <p>Vraag de maker om een code. Tik in Mementos op meedoen en vul de code in. Met een deelnemerscode kun je herinneringen toevoegen; met een kijkcode zie je alleen het eindresultaat.</p>
   <h2>Waarom zie ik de foto's van anderen niet?</h2>
-  <p>Het evenement is nog verzegeld. Je ziet alleen wat je zelf hebt toegevoegd. Op de openingsdag zie je alles.</p>
+  <p>Het rolletje is nog verzegeld. Je ziet alleen wat je zelf hebt toegevoegd. Op de openingsdag zie je alles.</p>
   <h2>Ik ben mijn wachtwoord kwijt</h2>
   <p>Mail naar het adres hieronder vanaf het e-mailadres van je account. Je krijgt dan een link om een nieuw wachtwoord te kiezen.</p>
   <h2>Hoe verwijder ik mijn account?</h2>
-  <p>In de app, via je profiel. Je account, je herinneringen en de evenementen die jij hebt gemaakt worden dan verwijderd. Lees meer in het <a href="privacy.html">privacybeleid</a>.</p>
+  <p>In de app, via je profiel. Je account, je herinneringen en de rolletjes die jij hebt gemaakt worden dan verwijderd. Lees meer in het <a href="privacy.html">privacybeleid</a>.</p>
   <h2>Contact</h2>
   <p>Mail naar <a href="mailto:{EMAIL}">{EMAIL}</a>. Je krijgt meestal binnen twee dagen antwoord.</p>
 </div></section>
@@ -556,14 +556,14 @@ P["en"]["support.html"] = ("Support – Mementos", "Help and contact for Memento
 <section><div class="wrap smal tekst">
   <h1>Support</h1>
   <p class="inleiding">Need help with Mementos? Here you'll find answers to the most frequently asked questions.</p>
-  <h2>How do I join an event?</h2>
+  <h2>How do I join a roll?</h2>
   <p>Ask the creator for a code. In Mementos, tap join and enter the code. With a participant code you can add memories; with a viewer code you only see the end result.</p>
   <h2>Why can't I see other people's photos?</h2>
-  <p>The event is still sealed. You only see what you added yourself. On the opening day you'll see everything.</p>
+  <p>The roll is still sealed. You only see what you added yourself. On the opening day you'll see everything.</p>
   <h2>I forgot my password</h2>
   <p>Email the address below from your account's email address. You'll then get a link to choose a new password.</p>
   <h2>How do I delete my account?</h2>
-  <p>In the app, via your profile. Your account, your memories and the events you created will then be deleted. Read more in the <a href="privacy-en.html">privacy policy</a>.</p>
+  <p>In the app, via your profile. Your account, your memories and the rolls you created will then be deleted. Read more in the <a href="privacy-en.html">privacy policy</a>.</p>
   <h2>Contact</h2>
   <p>Email <a href="mailto:{EMAIL}">{EMAIL}</a>. You'll usually get a reply within two days.</p>
 </div></section>
@@ -639,7 +639,7 @@ P["fr"]["voorbeeld.html"] = ("Exemple – Mementos", "Voici à quoi ressemble un
 </div></section>
 
 <section><div class="wrap">
-  <div class="evenement-kop"><div><span class="label">Ouvert le 14 juin 2026</span><h2 style="margin:0">Week-end dans les Ardennes</h2></div><p class="waarschuwing" style="margin:0">41 souvenirs de 9 amis</p></div>
+  <div class="rolletje-kop"><div><span class="label">Ouvert le 14 juin 2026</span><h2 style="margin:0">Week-end dans les Ardennes</h2></div><p class="waarschuwing" style="margin:0">41 souvenirs de 9 amis</p></div>
   <div class="muur">
     {foto("bergen","La vue du premier jour","Sam","Collines boisées des Ardennes","fr")}
     <div class="quote"><blockquote>Je suis sûr que ce chemin est un raccourci.</blockquote><p>Lars, deux heures avant qu'on se perde</p></div>
@@ -655,7 +655,7 @@ P["fr"]["voorbeeld.html"] = ("Exemple – Mementos", "Voici à quoi ressemble un
 </div></section>
 
 <section><div class="wrap">
-  <div class="evenement-kop"><div><span class="label">Ouvert le 1er avril 2026</span><h2 style="margin:0">Vacances au ski 2026</h2></div><p class="waarschuwing" style="margin:0">58 souvenirs de 7 amis</p></div>
+  <div class="rolletje-kop"><div><span class="label">Ouvert le 1er avril 2026</span><h2 style="margin:0">Vacances au ski 2026</h2></div><p class="waarschuwing" style="margin:0">58 souvenirs de 7 amis</p></div>
   <div class="muur">
     {foto("skivakantie-2026-1","Prêt pour la première descente","Lars","Skieur sur la piste avec des montagnes en arrière-plan","fr")}
     <div class="quote"><blockquote>Une piste rouge ? C'est juste une bleue d'une autre couleur.</blockquote><p>Sam, juste avant sa première chute</p></div>
@@ -667,7 +667,7 @@ P["fr"]["voorbeeld.html"] = ("Exemple – Mementos", "Voici à quoi ressemble un
 </div></section>
 
 <section><div class="wrap">
-  <div class="evenement-kop"><div><span class="label">Ouvert le 1er janvier 2026</span><h2 style="margin:0">Voyage en Indonésie 2025</h2></div><p class="waarschuwing" style="margin:0">73 souvenirs de 12 compagnons de voyage</p></div>
+  <div class="rolletje-kop"><div><span class="label">Ouvert le 1er janvier 2026</span><h2 style="margin:0">Voyage en Indonésie 2025</h2></div><p class="waarschuwing" style="margin:0">73 souvenirs de 12 compagnons de voyage</p></div>
   <div class="muur">
     {foto("vakantie-indonesie-2025-1","Rizières près du village","Mila","Rizières devant un village avec des palmiers","fr")}
     {foto("vakantie-indonesie-2025-3","Vue sur la plaine du Bromo","Lars","Volcan et plaine derrière des arbres tropicaux","fr")}
@@ -797,7 +797,7 @@ P["es"]["voorbeeld.html"] = ("Ejemplo – Mementos", "Así es un evento abierto 
 </div></section>
 
 <section><div class="wrap">
-  <div class="evenement-kop"><div><span class="label">Abierto el 14 de junio de 2026</span><h2 style="margin:0">Fin de semana en las Ardenas</h2></div><p class="waarschuwing" style="margin:0">41 recuerdos de 9 amigos</p></div>
+  <div class="rolletje-kop"><div><span class="label">Abierto el 14 de junio de 2026</span><h2 style="margin:0">Fin de semana en las Ardenas</h2></div><p class="waarschuwing" style="margin:0">41 recuerdos de 9 amigos</p></div>
   <div class="muur">
     {foto("bergen","Las vistas del primer día","Sam","Colinas boscosas de las Ardenas","es")}
     <div class="quote"><blockquote>Estoy seguro de que este camino es un atajo.</blockquote><p>Lars, dos horas antes de perdernos</p></div>
@@ -813,7 +813,7 @@ P["es"]["voorbeeld.html"] = ("Ejemplo – Mementos", "Así es un evento abierto 
 </div></section>
 
 <section><div class="wrap">
-  <div class="evenement-kop"><div><span class="label">Abierto el 1 de abril de 2026</span><h2 style="margin:0">Viaje de esquí 2026</h2></div><p class="waarschuwing" style="margin:0">58 recuerdos de 7 amigos</p></div>
+  <div class="rolletje-kop"><div><span class="label">Abierto el 1 de abril de 2026</span><h2 style="margin:0">Viaje de esquí 2026</h2></div><p class="waarschuwing" style="margin:0">58 recuerdos de 7 amigos</p></div>
   <div class="muur">
     {foto("skivakantie-2026-1","Listo para la primera bajada","Lars","Esquiador en la pista con montañas al fondo","es")}
     <div class="quote"><blockquote>¿Pista roja? Si es una azul de otro color.</blockquote><p>Sam, justo antes de su primera caída</p></div>
@@ -825,7 +825,7 @@ P["es"]["voorbeeld.html"] = ("Ejemplo – Mementos", "Así es un evento abierto 
 </div></section>
 
 <section><div class="wrap">
-  <div class="evenement-kop"><div><span class="label">Abierto el 1 de enero de 2026</span><h2 style="margin:0">Viaje a Indonesia 2025</h2></div><p class="waarschuwing" style="margin:0">73 recuerdos de 12 compañeros de viaje</p></div>
+  <div class="rolletje-kop"><div><span class="label">Abierto el 1 de enero de 2026</span><h2 style="margin:0">Viaje a Indonesia 2025</h2></div><p class="waarschuwing" style="margin:0">73 recuerdos de 12 compañeros de viaje</p></div>
   <div class="muur">
     {foto("vakantie-indonesie-2025-1","Arrozales junto al pueblo","Mila","Arrozales delante de un pueblo con palmeras","es")}
     {foto("vakantie-indonesie-2025-3","Vistas de la llanura del Bromo","Lars","Volcán y llanura detrás de árboles tropicales","es")}
